@@ -4,17 +4,19 @@ import { ArrowRight } from 'lucide-react'
 import { MOOD_CARDS } from '../data/menuData'
 
 export default function MoodSection({ onPickCategory }) {
-  // Setiap kartu bisa dibuka/ditutup sendiri.
   const [openCards, setOpenCards] = useState({})
   const reduceMotion = useReducedMotion()
-  const toggle = (id) => setOpenCards((current) => ({ ...current, [id]: !current[id] }))
+
+  const toggle = (id) => {
+    setOpenCards((current) => ({ ...current, [id]: !current[id] }))
+  }
 
   return (
     <section className="py-20 sm:py-24 bg-cream-100">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+          whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.6 }}
           className="text-center max-w-2xl mx-auto mb-10 sm:mb-12"
@@ -35,56 +37,65 @@ export default function MoodSection({ onPickCategory }) {
             const isOpen = Boolean(openCards[card.id])
 
             return (
-              <motion.div
+              <motion.article
                 key={card.id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+                whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.5, delay: index * 0.08 }}
+                transition={{ duration: 0.5, delay: reduceMotion ? 0 : index * 0.08 }}
                 className={`relative isolate aspect-[3/4] min-w-0 overflow-hidden border-[3px] border-brand-950 shadow-pop rounded-sm text-left ${card.bgClass}`}
               >
                 <button
                   type="button"
                   onClick={() => toggle(card.id)}
                   aria-pressed={isOpen}
-                  aria-label={`Tampilkan produk ${card.title}`}
+                  aria-label={`${isOpen ? 'Sembunyikan' : 'Tampilkan'} produk ${card.title}`}
                   className="absolute inset-0 z-10 cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-amberpop"
                 />
 
                 <span className="absolute inset-2 border border-current/15 pointer-events-none" />
 
-                <span className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between gap-2 pointer-events-none">
+                <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between gap-2 pointer-events-none">
                   <span className="hidden sm:inline text-[10px] font-extrabold uppercase tracking-[0.16em] opacity-75">
                     GOHANBLOC · MOOD
                   </span>
                   <span className="ml-auto rounded-full border border-current/30 px-2 py-1 text-[10px] sm:text-xs font-black">
                     {card.price}
                   </span>
-                </span>
+                </div>
 
-                <span className="absolute z-20 top-[17%] left-3 right-3 text-center font-display font-black uppercase leading-[0.88] tracking-tight text-[clamp(1.2rem,4.2vw,3.2rem)] pointer-events-none">
+                <h3 className="absolute z-20 top-[17%] left-3 right-3 text-center font-display font-black uppercase leading-[0.88] tracking-tight text-[clamp(1.2rem,4.2vw,3.2rem)] pointer-events-none">
                   {card.title}
-                </span>
+                </h3>
 
-                {/* Bayangan di bawah produk */}
-                <motion.span
+                <motion.div
                   aria-hidden="true"
                   initial={false}
-                  animate={{ opacity: isOpen ? 0.3 : 0, scaleX: isOpen ? 1 : 0.4 }}
-                  transition={{ duration: reduceMotion ? 0 : 0.8 }}
+                  animate={{
+                    opacity: isOpen ? 0.3 : 0,
+                    scaleX: isOpen ? 1 : 0.4,
+                  }}
+                  transition={{ duration: reduceMotion ? 0 : 0.45 }}
                   className="absolute z-[4] left-[22%] right-[22%] bottom-[16%] h-3 rounded-[50%] bg-black blur-md pointer-events-none"
                 />
 
-                {/* Produk muncul dari bawah kartu, lalu mengambang */}
-                <motion.span
+                <motion.div
                   aria-hidden="true"
                   initial={false}
-                  animate={{ y: isOpen ? '0%' : '150%', opacity: isOpen ? 1 : 0 }}
+                  animate={{
+                    y: isOpen ? 0 : '125%',
+                    opacity: isOpen ? 1 : 0,
+                  }}
                   transition={reduceMotion
                     ? { duration: 0 }
                     : {
-                        y: { duration: isOpen ? 1.2 : 0.55, ease: isOpen ? [0.34, 1.36, 0.64, 1] : [0.55, 0, 0.7, 0.4] },
-                        opacity: { duration: 0.2, delay: isOpen ? 0 : 0.35 },
+                        y: {
+                          type: 'spring',
+                          stiffness: 105,
+                          damping: 15,
+                          mass: 0.8,
+                        },
+                        opacity: { duration: 0.22 },
                       }}
                   className="absolute z-[5] left-[7%] bottom-[17%] h-[37%] w-[86%] pointer-events-none"
                 >
@@ -92,13 +103,20 @@ export default function MoodSection({ onPickCategory }) {
                     src={card.cutout}
                     alt=""
                     draggable="false"
-                    animate={isOpen && !reduceMotion ? { y: [0, -9, 0] } : { y: 0 }}
+                    animate={isOpen && !reduceMotion ? { y: [0, -8, 0] } : { y: 0 }}
                     transition={isOpen && !reduceMotion
-                      ? { duration: 3, delay: 1.1, repeat: Infinity, ease: 'easeInOut' }
-                      : { duration: 0.3 }}
-                    className="h-full w-full object-contain drop-shadow-[0_10px_8px_rgba(0,0,0,0.2)]"
+                      ? {
+                          y: {
+                            duration: 2.8,
+                            repeat: Infinity,
+                            repeatType: 'loop',
+                            ease: 'easeInOut',
+                          },
+                        }
+                      : { duration: reduceMotion ? 0 : 0.25 }}
+                    className="block h-full w-full object-contain drop-shadow-[0_10px_8px_rgba(0,0,0,0.2)]"
                   />
-                </motion.span>
+                </motion.div>
 
                 <button
                   type="button"
@@ -107,7 +125,7 @@ export default function MoodSection({ onPickCategory }) {
                 >
                   Explore Menu <ArrowRight size={12} />
                 </button>
-              </motion.div>
+              </motion.article>
             )
           })}
         </div>
