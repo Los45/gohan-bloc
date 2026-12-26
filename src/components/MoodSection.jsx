@@ -9,7 +9,6 @@ export default function MoodSection({ onPickCategory }) {
   return (
     <section className="py-20 sm:py-24 bg-cream-100">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -24,33 +23,35 @@ export default function MoodSection({ onPickCategory }) {
             What&apos;s Your Mood Today?
           </h2>
           <p className="text-sm text-ink-soft mt-3">
-            Tekan poster untuk memunculkan produk, tekan sekali lagi untuk menyembunyikannya.
+            Tekan poster untuk memunculkan produk. Tekan lagi untuk menyembunyikannya.
           </p>
         </motion.div>
 
-        {/* Poster cards: tap to reveal / hide the floating product */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
           {MOOD_CARDS.map((card, index) => {
             const isActive = activeId === card.id
 
             return (
-              <motion.button
+              <motion.div
                 key={card.id}
-                type="button"
-                onClick={() => setActiveId((current) => current === card.id ? null : card.id)}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.5, delay: index * 0.08 }}
                 whileHover={{ y: -5, rotate: index % 2 === 0 ? -0.5 : 0.5 }}
-                whileTap={{ scale: 0.98 }}
-                aria-pressed={isActive}
-                aria-label={`${isActive ? 'Sembunyikan' : 'Tampilkan'} produk ${card.title}`}
-                className={`relative isolate aspect-[3/4] min-w-0 overflow-hidden border-[3px] border-brand-950 shadow-pop rounded-sm text-left ${card.bgClass} group focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amberpop focus-visible:ring-offset-4`}
+                className={`relative isolate aspect-[3/4] min-w-0 overflow-hidden border-[3px] border-brand-950 shadow-pop rounded-sm text-left ${card.bgClass} group`}
               >
                 <span className="absolute inset-2 border border-current/15 pointer-events-none" />
 
-                <span className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between gap-2 pointer-events-none">
+                <button
+                  type="button"
+                  onClick={() => setActiveId((current) => current === card.id ? null : card.id)}
+                  aria-pressed={isActive}
+                  aria-label={`${isActive ? 'Sembunyikan' : 'Tampilkan'} produk ${card.title}`}
+                  className="absolute inset-0 z-10 w-full h-full cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-amberpop"
+                />
+
+                <span className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between gap-2 pointer-events-none">
                   <span className="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.16em] opacity-75">
                     GOHANBLOC · MOOD
                   </span>
@@ -59,11 +60,10 @@ export default function MoodSection({ onPickCategory }) {
                   </span>
                 </span>
 
-                <span className="absolute z-10 top-[17%] left-3 right-3 text-center font-display font-black uppercase leading-[0.88] tracking-tight text-[clamp(1.2rem,4.2vw,3.2rem)] pointer-events-none">
+                <span className="absolute z-20 top-[17%] left-3 right-3 text-center font-display font-black uppercase leading-[0.88] tracking-tight text-[clamp(1.2rem,4.2vw,3.2rem)] pointer-events-none">
                   {card.title}
                 </span>
 
-                {/* Product rises from the bottom, then gently floats in place */}
                 <motion.span
                   aria-hidden="true"
                   initial={false}
@@ -77,7 +77,7 @@ export default function MoodSection({ onPickCategory }) {
                     opacity: { duration: isActive ? 0.3 : 0.18 },
                     scale: { type: 'spring', stiffness: 130, damping: 18 },
                   }}
-                  className="absolute z-[5] left-[5%] bottom-[8%] h-[55%] w-[90%] flex items-center justify-center pointer-events-none"
+                  className="absolute z-[5] left-[5%] bottom-[12%] h-[50%] w-[90%] flex items-center justify-center pointer-events-none"
                 >
                   <motion.img
                     src={card.image}
@@ -91,13 +91,24 @@ export default function MoodSection({ onPickCategory }) {
                   />
                 </motion.span>
 
-                <span className="absolute z-10 bottom-3 left-3 right-12 text-center text-[8px] sm:text-[10px] font-bold uppercase tracking-[0.12em] opacity-75 pointer-events-none">
-                  {isActive ? 'Tap to hide' : 'Tap to reveal'}
-                </span>
-                <span className={`absolute z-10 bottom-2.5 right-2.5 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-cream-50 text-brand-950 flex items-center justify-center shadow-md transition-transform duration-300 ${isActive ? 'rotate-90' : 'group-hover:translate-x-1'}`}>
+                {!isActive ? (
+                  <span className="absolute z-20 bottom-3 left-3 right-12 text-center text-[8px] sm:text-[10px] font-bold uppercase tracking-[0.12em] opacity-75 pointer-events-none">
+                    Tap to reveal
+                  </span>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => onPickCategory(card.targetCategory)}
+                    className="absolute z-30 bottom-2.5 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-cream-50 text-brand-950 px-3 py-2 text-[8px] sm:text-[10px] font-extrabold uppercase tracking-wider shadow-lg hover:bg-amberpop hover:text-cream-50 transition-colors"
+                  >
+                    Explore Menu <ArrowRight size={12} />
+                  </button>
+                )}
+
+                <span className={`absolute z-20 bottom-2.5 right-2.5 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-cream-50 text-brand-950 flex items-center justify-center shadow-md pointer-events-none transition-transform duration-300 ${isActive ? 'rotate-90' : 'group-hover:translate-x-1'}`}>
                   <ArrowRight size={15} />
                 </span>
-              </motion.button>
+              </motion.div>
             )
           })}
         </div>
