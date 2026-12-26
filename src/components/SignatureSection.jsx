@@ -31,10 +31,10 @@ export default function SignatureSection({ onAddToBag }) {
       </div>
       {/* Top Organic Wave */}
       <div className="relative z-10 h-12 sm:h-20 -mt-1 overflow-hidden leading-none">
-        <svg aria-hidden="true" viewBox="0 0 2035 90" className="signature-edge-svg signature-edge-top" preserveAspectRatio="none">
+        <svg aria-hidden="true" viewBox="0 0 2795 90" className="signature-edge-svg signature-edge-top" preserveAspectRatio="none">
           <g className="signature-edge-drift-top">
             <g className="signature-edge-bob-top">
-              <path d="M0 45 C190 37 380 37 570 45 C640 53 710 53 760 45 C950 37 1140 37 1330 45 C1400 53 1470 53 1520 45 C1710 37 1900 37 2035 45 L2035 0 H0 Z" fill="#fef6e6" />
+              <path d="M0 45 C190 37 380 37 570 45 C640 53 710 53 760 45 C950 37 1140 37 1330 45 C1400 53 1470 53 1520 45 C1710 37 1900 37 2090 45 C2150 53 2220 53 2280 45 L2280 0 H0 Z" fill="#fef6e6" />
             </g>
           </g>
         </svg>
@@ -118,10 +118,10 @@ export default function SignatureSection({ onAddToBag }) {
 
       {/* Bottom Organic Wave */}
       <div className="relative z-10 h-12 sm:h-20 -mb-1 overflow-hidden leading-none">
-        <svg aria-hidden="true" viewBox="0 0 1955 90" className="signature-edge-svg signature-edge-bottom" preserveAspectRatio="none">
+        <svg aria-hidden="true" viewBox="0 0 2635 90" className="signature-edge-svg signature-edge-bottom" preserveAspectRatio="none">
           <g className="signature-edge-drift-bottom">
             <g className="signature-edge-bob-bottom">
-              <path d="M0 45 C170 36 340 36 510 45 C567 54 623 54 680 45 C850 36 1020 36 1190 45 C1247 54 1303 54 1360 45 C1530 36 1700 36 1870 45 C1898 48 1926 48 1955 45 L1955 90 H0 Z" fill="#fef6e6" />
+              <path d="M0 45 C170 36 340 36 510 45 C567 54 623 54 680 45 C850 36 1020 36 1190 45 C1247 54 1303 54 1360 45 C1530 36 1700 36 1870 45 C1927 54 1983 54 2040 45 L2040 90 H0 Z" fill="#fef6e6" />
             </g>
           </g>
         </svg>
