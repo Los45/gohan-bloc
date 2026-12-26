@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #070e1b;
+    color: #f2ece1;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #070e1b;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(22, 45, 84, 0.72), transparent 65%),
+      radial-gradient(ellipse 60% 50% at 10% 80%, rgba(16, 33, 62, 0.65), transparent 65%),
+      radial-gradient(ellipse 50% 45% at 92% 45%, rgba(31, 62, 112, 0.35), transparent 65%);
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: rgba(201, 169, 110, 0.28);
+    color: #faf8f3;
+  }
+}
+
+/* Subtle washi paper noise overlay */
+.washi-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Subtle Japanese Seigaiha wave hairline pattern */
+.seigaiha-pattern {
+  background-image: radial-gradient(circle at 100% 150%, rgba(242, 236, 225, 0.045) 24%, transparent 25%),
+    radial-gradient(circle at 0% 150%, rgba(242, 236, 225, 0.045) 24%, transparent 25%),
+    radial-gradient(circle at 50% 100%, rgba(242, 236, 225, 0.045) 24%, transparent 25%);
+  background-size: 48px 24px;
+}
+
+/* Vertical Japanese writing helper */
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #070e1b;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f3e70;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c9a96e;
+}
+
+.hanko-seal {
+  border: 1.5px solid #b83227;
+  color: #f6e7e4;
+  background: rgba(184, 50, 39, 0.9);
+  box-shadow: 0 2px 12px rgba(184, 50, 39, 0.35);
+}
+
+.wabi-card {
+  background: linear-gradient(155deg, rgba(16, 33, 62, 0.72) 0%, rgba(11, 22, 41, 0.88) 100%);
+  border: 1px solid rgba(242, 236, 225, 0.11);
+  backdrop-filter: blur(10px);
+}
+
+.wabi-card:hover {
+  border-color: rgba(201, 169, 110, 0.42);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
