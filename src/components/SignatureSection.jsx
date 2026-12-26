@@ -5,47 +5,34 @@ import { SIGNATURE_PICKS } from '../data/menuData'
 export default function SignatureSection({ onAddToBag }) {
   return (
     <section id="signature" className="relative isolate bg-brand-700 text-cream-50">
-      {/* Subtle animated ocean-wave background. Decorative only; content stays above it. */}
-      <div aria-hidden="true" className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        <motion.svg
-          viewBox="0 0 2880 800"
-          preserveAspectRatio="none"
-          className="absolute inset-0 h-full w-[200%]"
-          animate={{ x: ['0%', '-50%'] }}
-          transition={{ duration: 34, ease: 'linear', repeat: Infinity, repeatType: 'reverse' }}
-        >
-          <path
-            d="M0 250 C180 170 360 330 540 250 S900 170 1080 250 S1440 330 1620 250 S1980 170 2160 250 S2520 330 2700 250 S2880 210 2880 250 L2880 800 L0 800 Z"
-            fill="#0B4CC0"
-            opacity="0.22"
-          />
-          <path
-            d="M0 420 C180 340 360 500 540 420 S900 340 1080 420 S1440 500 1620 420 S1980 340 2160 420 S2520 500 2700 420 S2880 380 2880 420 L2880 800 L0 800 Z"
-            fill="#002B82"
-            opacity="0.20"
-          />
-        </motion.svg>
-        <motion.svg
-          viewBox="0 0 2880 800"
-          preserveAspectRatio="none"
-          className="absolute inset-0 h-full w-[200%]"
-          animate={{ x: ['-50%', '0%'] }}
-          transition={{ duration: 46, ease: 'linear', repeat: Infinity, repeatType: 'reverse' }}
-        >
-          <path
-            d="M0 560 C180 480 360 640 540 560 S900 480 1080 560 S1440 640 1620 560 S1980 480 2160 560 S2520 640 2700 560 S2880 520 2880 560 L2880 800 L0 800 Z"
-            fill="#2C68D0"
-            opacity="0.16"
-          />
-        </motion.svg>
+      {/* Three precise, seamless SVG wave layers; decorative and non-interactive. */}
+      <div aria-hidden="true" className="signature-wave-field absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        <svg className="signature-wave signature-wave-one" viewBox="0 0 2715 800" preserveAspectRatio="none">
+          <g className="signature-wave-drift signature-wave-drift-right">
+            <g className="signature-wave-bob">
+              <path d="M0 240 C180 218 360 218 540 240 C600 262 660 262 720 240 C900 218 1080 218 1260 240 C1320 262 1380 262 1440 240 C1620 218 1800 218 1980 240 C2040 262 2100 262 2160 240 L2160 800 L0 800 Z" fill="#05409f" opacity=".28" />
+            </g>
+          </g>
+        </svg>
+        <svg className="signature-wave signature-wave-two" viewBox="0 0 2315 800" preserveAspectRatio="none">
+          <g className="signature-wave-drift signature-wave-drift-left">
+            <g className="signature-wave-bob signature-wave-bob-delayed">
+              <path d="M0 400 C130 381 260 381 390 400 C433 419 477 419 520 400 C650 381 780 381 910 400 C953 419 997 419 1040 400 C1170 381 1300 381 1430 400 C1473 419 1517 419 1560 400 C1690 381 1820 381 1950 400 C1993 419 2037 419 2080 400 L2080 800 L0 800 Z" fill="#0841a6" opacity=".25" />
+            </g>
+          </g>
+        </svg>
+        <svg className="signature-wave signature-wave-three" viewBox="0 0 2555 800" preserveAspectRatio="none">
+          <g className="signature-wave-drift signature-wave-drift-right-slow">
+            <g className="signature-wave-bob signature-wave-bob-third">
+              <path d="M0 560 C160 543 320 543 480 560 C533 577 587 577 640 560 C800 543 960 543 1120 560 C1173 577 1227 577 1280 560 C1440 543 1600 543 1760 560 C1813 577 1867 577 1920 560 C2080 543 2240 543 2400 560 C2453 577 2507 577 2560 560 L2560 800 L0 800 Z" fill="#0c46ac" opacity=".23" />
+            </g>
+          </g>
+        </svg>
       </div>
       {/* Top Organic Wave */}
       <div className="relative z-10 leading-none -mt-1">
-        <svg viewBox="0 0 1440 90" className="w-full h-12 sm:h-20 block" preserveAspectRatio="none">
-          <path
-            d="M0,0 L1440,0 L1440,42 C1260,92 1080,8 900,48 C720,88 540,12 360,52 C180,92 60,26 0,48 Z"
-            fill="#FFF6E6"
-          />
+        <svg aria-hidden="true" viewBox="0 0 2035 90" className="signature-edge-svg signature-edge-top" preserveAspectRatio="none">
+          <path d="M0 0 H2035 V45 C1845 37 1655 37 1465 45 C1395 53 1325 53 1275 45 C1085 37 895 37 705 45 C635 53 565 53 475 45 C285 37 95 37 0 45 Z" fill="#fef6e6" />
         </svg>
       </div>
 
@@ -127,11 +114,8 @@ export default function SignatureSection({ onAddToBag }) {
 
       {/* Bottom Organic Wave */}
       <div className="relative z-10 leading-none -mb-1">
-        <svg viewBox="0 0 1440 90" className="w-full h-12 sm:h-20 block" preserveAspectRatio="none">
-          <path
-            d="M0,48 C180,0 360,90 540,42 C720,0 900,88 1080,44 C1260,0 1380,68 1440,36 L1440,90 L0,90 Z"
-            fill="#FFF6E6"
-          />
+        <svg aria-hidden="true" viewBox="0 0 1955 90" className="signature-edge-svg signature-edge-bottom" preserveAspectRatio="none">
+          <path d="M0 45 C170 36 340 36 510 45 C567 54 623 54 680 45 C850 36 1020 36 1190 45 C1247 54 1303 54 1360 45 C1530 36 1700 36 1870 45 C1898 48 1926 48 1955 45 L1955 90 H0 Z" fill="#fef6e6" />
         </svg>
       </div>
     </section>
