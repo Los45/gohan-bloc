@@ -100,57 +100,67 @@ export default function MenuSection({ selectedCategory, onSelectCategory, onAddT
                 className="space-y-8"
               >
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-                  {filteredItems.map((item) => (
-                    <article
-                      key={item.id}
-                      className="bg-cream-50 rounded-[22px] border-2 border-brand-950 shadow-pop-sm p-4 flex flex-col justify-between group hover:-translate-y-1 transition-all"
-                    >
-                      <div>
-                        {/* Real Photo */}
-                        <div className="relative h-40 w-full rounded-2xl bg-cream-100 flex items-center justify-center p-2 mb-3.5 overflow-hidden">
-                          <img
-                            src={item.image}
-                            alt={item.name}
-                            loading="lazy"
-                            className="max-h-full max-w-full object-contain blend-photo group-hover:scale-105 transition-transform duration-300"
-                          />
-                          {item.bestSeller && (
-                            <span className="absolute top-2 left-2 bg-sealred text-cream-50 font-display font-bold text-[9px] uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-brand-950">
-                              Best Seller
-                            </span>
-                          )}
-                          {item.spicy && (
-                            <span
-                              className="absolute top-2 right-2 bg-amberpop text-cream-50 p-1 rounded-full border border-brand-950"
-                              title="Spicy"
-                            >
-                              <Flame size={12} />
-                            </span>
-                          )}
-                        </div>
+                  {filteredItems.map((item) => {
+                    const isBurger = item.category === 'beef-burger' || item.category === 'chicken-burger'
 
-                        <div className="flex items-start justify-between gap-2">
-                          <h3 className="font-display font-bold text-lg text-brand-900 leading-tight">
-                            {item.name}
-                          </h3>
-                          <span className="shrink-0 font-display font-bold text-base text-brand-700 bg-brand-100 px-2.5 py-0.5 rounded-full border border-brand-700/20">
-                            {item.price}
-                          </span>
-                        </div>
-                        <p className="text-xs text-ink-soft leading-relaxed mt-1.5">
-                          {item.description}
-                        </p>
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={() => onAddToBag(item)}
-                        className="mt-4 w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-full bg-brand-700 text-cream-50 text-[11px] font-extrabold uppercase tracking-wider hover:bg-amberpop transition-colors"
+                    return (
+                      <article
+                        key={item.id}
+                        className="bg-cream-50 rounded-[22px] border-2 border-brand-950 shadow-pop-sm p-4 flex flex-col justify-between group hover:-translate-y-1 transition-all"
                       >
-                        <Plus size={14} /> Add to Bag
-                      </button>
-                    </article>
-                  ))}
+                        <div>
+                          {/* Real Photo */}
+                          <div
+                            className={`relative h-40 ${isBurger ? 'w-40 mx-auto rounded-full' : 'w-full rounded-2xl'} bg-cream-100 flex items-center justify-center p-2 mb-3.5 overflow-hidden`}
+                          >
+                            <img
+                              src={item.image}
+                              alt={item.name}
+                              loading="lazy"
+                              className={`${
+                                isBurger
+                                  ? 'h-full w-full rounded-full object-cover'
+                                  : 'max-h-full max-w-full object-contain'
+                              } blend-photo group-hover:scale-105 transition-transform duration-300`}
+                            />
+                            {item.bestSeller && (
+                              <span className="absolute top-2 left-2 bg-sealred text-cream-50 font-display font-bold text-[9px] uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-brand-950">
+                                Best Seller
+                              </span>
+                            )}
+                            {item.spicy && (
+                              <span
+                                className="absolute top-2 right-2 bg-amberpop text-cream-50 p-1 rounded-full border border-brand-950"
+                                title="Spicy"
+                              >
+                                <Flame size={12} />
+                              </span>
+                            )}
+                          </div>
+
+                          <div className="flex items-start justify-between gap-2">
+                            <h3 className="font-display font-bold text-lg text-brand-900 leading-tight">
+                              {item.name}
+                            </h3>
+                            <span className="shrink-0 font-display font-bold text-base text-brand-700 bg-brand-100 px-2.5 py-0.5 rounded-full border border-brand-700/20">
+                              {item.price}
+                            </span>
+                          </div>
+                          <p className="text-xs text-ink-soft leading-relaxed mt-1.5">
+                            {item.description}
+                          </p>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => onAddToBag(item)}
+                          className="mt-4 w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-full bg-brand-700 text-cream-50 text-[11px] font-extrabold uppercase tracking-wider hover:bg-amberpop transition-colors"
+                        >
+                          <Plus size={14} /> Add to Bag
+                        </button>
+                      </article>
+                    )
+                  })}
                 </div>
 
                 {/* Add-ons Strip */}
