@@ -4,43 +4,9 @@ import { SIGNATURE_PICKS } from '../data/menuData'
 
 export default function SignatureSection({ onAddToBag }) {
   return (
-    <section id="signature" className="relative isolate bg-brand-700 text-cream-50">
-      {/* Subtle animated ocean-wave background. Decorative only; content stays above it. */}
-      <div aria-hidden="true" className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        <motion.svg
-          viewBox="0 0 2880 800"
-          preserveAspectRatio="none"
-          className="absolute inset-0 h-full w-[200%]"
-          animate={{ x: ['0%', '-50%'] }}
-          transition={{ duration: 34, ease: 'linear', repeat: Infinity, repeatType: 'reverse' }}
-        >
-          <path
-            d="M0 250 C180 170 360 330 540 250 S900 170 1080 250 S1440 330 1620 250 S1980 170 2160 250 S2520 330 2700 250 S2880 210 2880 250 L2880 800 L0 800 Z"
-            fill="#0B4CC0"
-            opacity="0.22"
-          />
-          <path
-            d="M0 420 C180 340 360 500 540 420 S900 340 1080 420 S1440 500 1620 420 S1980 340 2160 420 S2520 500 2700 420 S2880 380 2880 420 L2880 800 L0 800 Z"
-            fill="#002B82"
-            opacity="0.20"
-          />
-        </motion.svg>
-        <motion.svg
-          viewBox="0 0 2880 800"
-          preserveAspectRatio="none"
-          className="absolute inset-0 h-full w-[200%]"
-          animate={{ x: ['-50%', '0%'] }}
-          transition={{ duration: 46, ease: 'linear', repeat: Infinity, repeatType: 'reverse' }}
-        >
-          <path
-            d="M0 560 C180 480 360 640 540 560 S900 480 1080 560 S1440 640 1620 560 S1980 480 2160 560 S2520 640 2700 560 S2880 520 2880 560 L2880 800 L0 800 Z"
-            fill="#2C68D0"
-            opacity="0.16"
-          />
-        </motion.svg>
-      </div>
+    <section id="signature" className="relative bg-brand-700 text-cream-50">
       {/* Top Organic Wave */}
-      <div className="relative z-10 leading-none -mt-1">
+      <div className="leading-none -mt-1">
         <svg viewBox="0 0 1440 90" className="w-full h-12 sm:h-20 block" preserveAspectRatio="none">
           <path
             d="M0,0 L1440,0 L1440,42 C1260,92 1080,8 900,48 C720,88 540,12 360,52 C180,92 60,26 0,48 Z"
@@ -49,7 +15,7 @@ export default function SignatureSection({ onAddToBag }) {
         </svg>
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-6 pb-14">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-6 pb-14">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <span className="inline-block font-display font-bold uppercase text-xs tracking-[0.2em] text-cream-50 bg-brand-950/50 border border-cream-50/25 px-4 py-1.5 rounded-full mb-4">
             Signature Picks
@@ -126,7 +92,7 @@ export default function SignatureSection({ onAddToBag }) {
       </div>
 
       {/* Bottom Organic Wave */}
-      <div className="relative z-10 leading-none -mb-1">
+      <div className="leading-none -mb-1">
         <svg viewBox="0 0 1440 90" className="w-full h-12 sm:h-20 block" preserveAspectRatio="none">
           <path
             d="M0,48 C180,0 360,90 540,42 C720,0 900,88 1080,44 C1260,0 1380,68 1440,36 L1440,90 L0,90 Z"
