@@ -1,25 +1,13 @@
-import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { useState } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { MOOD_CARDS } from '../data/menuData'
 
 export default function MoodSection({ onPickCategory }) {
-  const [activeId, setActiveId] = useState(null)
-  const [isTouchDevice, setIsTouchDevice] = useState(false)
-
-  useEffect(() => {
-    // Coarse pointers / devices without hover (phones and most tablets)
-    // show every product automatically. Fine pointers use card hover.
-    const media = window.matchMedia('(hover: none), (pointer: coarse)')
-    const updateInputMode = () => {
-      setIsTouchDevice(media.matches)
-      if (media.matches) setActiveId(null)
-    }
-
-    updateInputMode()
-    media.addEventListener?.('change', updateInputMode)
-    return () => media.removeEventListener?.('change', updateInputMode)
-  }, [])
+  // Setiap kartu bisa dibuka/ditutup sendiri.
+  const [openCards, setOpenCards] = useState({})
+  const reduceMotion = useReducedMotion()
+  const toggle = (id) => setOpenCards((current) => ({ ...current, [id]: !current[id] }))
 
   return (
     <section className="py-20 sm:py-24 bg-cream-100">
@@ -38,45 +26,38 @@ export default function MoodSection({ onPickCategory }) {
             What&apos;s Your Mood Today?
           </h2>
           <p className="text-sm text-ink-soft mt-3">
-            Arahkan kursor ke poster untuk melihat produk. Di HP dan tablet, produk tampil otomatis.
+            Ketuk kartu untuk memunculkan produknya. Ketuk lagi untuk menyembunyikan.
           </p>
         </motion.div>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
           {MOOD_CARDS.map((card, index) => {
-            const isActive = isTouchDevice || activeId === card.id
+            const isOpen = Boolean(openCards[card.id])
 
             return (
               <motion.div
                 key={card.id}
-                onMouseEnter={() => {
-                  if (!isTouchDevice) setActiveId(card.id)
-                }}
-                onMouseLeave={() => {
-                  if (!isTouchDevice) setActiveId((current) => current === card.id ? null : current)
-                }}
-                onFocusCapture={() => {
-                  if (!isTouchDevice) setActiveId(card.id)
-                }}
-                onBlurCapture={(event) => {
-                  if (!isTouchDevice && !event.currentTarget.contains(event.relatedTarget)) {
-                    setActiveId((current) => current === card.id ? null : current)
-                  }
-                }}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.5, delay: index * 0.08 }}
-                whileHover={!isTouchDevice ? { y: -5, rotate: index % 2 === 0 ? -0.5 : 0.5 } : undefined}
-                className={`relative isolate aspect-[3/4] min-w-0 overflow-hidden border-[3px] border-brand-950 shadow-pop rounded-sm text-left ${card.bgClass} group`}
+                className={`relative isolate aspect-[3/4] min-w-0 overflow-hidden border-[3px] border-brand-950 shadow-pop rounded-sm text-left ${card.bgClass}`}
               >
+                <button
+                  type="button"
+                  onClick={() => toggle(card.id)}
+                  aria-pressed={isOpen}
+                  aria-label={`Tampilkan produk ${card.title}`}
+                  className="absolute inset-0 z-10 cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-amberpop"
+                />
+
                 <span className="absolute inset-2 border border-current/15 pointer-events-none" />
 
                 <span className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between gap-2 pointer-events-none">
-                  <span className="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.16em] opacity-75">
+                  <span className="hidden sm:inline text-[10px] font-extrabold uppercase tracking-[0.16em] opacity-75">
                     GOHANBLOC · MOOD
                   </span>
-                  <span className="rounded-full border border-current/30 px-2 py-1 text-[10px] sm:text-xs font-black">
+                  <span className="ml-auto rounded-full border border-current/30 px-2 py-1 text-[10px] sm:text-xs font-black">
                     {card.price}
                   </span>
                 </span>
@@ -85,46 +66,47 @@ export default function MoodSection({ onPickCategory }) {
                   {card.title}
                 </span>
 
+                {/* Bayangan di bawah produk */}
                 <motion.span
                   aria-hidden="true"
                   initial={false}
-                  animate={{
-                    y: isActive ? 0 : '115%',
-                    opacity: isActive ? 1 : 0,
-                    scale: isActive ? 1 : 0.88,
-                  }}
-                  transition={{
-                    y: { type: 'spring', stiffness: 115, damping: 17, mass: 0.8 },
-                    opacity: { duration: isActive ? 0.3 : 0.18 },
-                    scale: { type: 'spring', stiffness: 130, damping: 18 },
-                  }}
-                  className="absolute z-[5] left-[5%] bottom-[12%] h-[50%] w-[90%] flex items-center justify-center pointer-events-none"
+                  animate={{ opacity: isOpen ? 0.3 : 0, scaleX: isOpen ? 1 : 0.4 }}
+                  transition={{ duration: reduceMotion ? 0 : 0.8 }}
+                  className="absolute z-[4] left-[22%] right-[22%] bottom-[16%] h-3 rounded-[50%] bg-black blur-md pointer-events-none"
+                />
+
+                {/* Produk muncul dari bawah kartu, lalu mengambang */}
+                <motion.span
+                  aria-hidden="true"
+                  initial={false}
+                  animate={{ y: isOpen ? '0%' : '150%', opacity: isOpen ? 1 : 0 }}
+                  transition={reduceMotion
+                    ? { duration: 0 }
+                    : {
+                        y: { duration: isOpen ? 1.2 : 0.55, ease: isOpen ? [0.34, 1.36, 0.64, 1] : [0.55, 0, 0.7, 0.4] },
+                        opacity: { duration: 0.2, delay: isOpen ? 0 : 0.35 },
+                      }}
+                  className="absolute z-[5] left-[7%] bottom-[17%] h-[37%] w-[86%] pointer-events-none"
                 >
                   <motion.img
-                    src={card.image}
+                    src={card.cutout}
                     alt=""
-                    loading="lazy"
-                    animate={isActive ? { y: [0, -7, 0], rotate: [0, 1, 0] } : { y: 0, rotate: 0 }}
-                    transition={isActive
-                      ? { duration: 3.8, repeat: Infinity, ease: 'easeInOut' }
-                      : { duration: 0.2 }}
-                    className="h-full w-full object-contain drop-shadow-[0_12px_10px_rgba(0,0,0,0.22)]"
+                    draggable="false"
+                    animate={isOpen && !reduceMotion ? { y: [0, -9, 0] } : { y: 0 }}
+                    transition={isOpen && !reduceMotion
+                      ? { duration: 3, delay: 1.1, repeat: Infinity, ease: 'easeInOut' }
+                      : { duration: 0.3 }}
+                    className="h-full w-full object-contain drop-shadow-[0_10px_8px_rgba(0,0,0,0.2)]"
                   />
                 </motion.span>
 
-                {isActive && (
-                  <button
-                    type="button"
-                    onClick={() => onPickCategory(card.targetCategory)}
-                    className="absolute z-30 bottom-2.5 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-cream-50 text-brand-950 px-3 py-2 text-[8px] sm:text-[10px] font-extrabold uppercase tracking-wider shadow-lg hover:bg-amberpop hover:text-cream-50 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amberpop"
-                  >
-                    Explore Menu <ArrowRight size={12} />
-                  </button>
-                )}
-
-                <span className={`absolute z-20 bottom-2.5 right-2.5 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-cream-50 text-brand-950 flex items-center justify-center shadow-md pointer-events-none transition-transform duration-300 ${isActive ? 'rotate-90' : 'group-hover:translate-x-1'}`}>
-                  <ArrowRight size={15} />
-                </span>
+                <button
+                  type="button"
+                  onClick={() => onPickCategory(card.targetCategory)}
+                  className="absolute z-30 bottom-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-brand-950/20 bg-cream-50 text-brand-950 px-3 py-2 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider shadow-md hover:bg-amberpop hover:text-cream-50 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amberpop"
+                >
+                  Explore Menu <ArrowRight size={12} />
+                </button>
               </motion.div>
             )
           })}
