@@ -30,13 +30,9 @@ export default function SignatureSection({ onAddToBag }) {
         </svg>
       </div>
       {/* Top Organic Wave */}
-      <div className="relative z-10 h-12 sm:h-20 -mt-1 overflow-hidden leading-none">
+      <div className="relative z-10 leading-none -mt-1">
         <svg aria-hidden="true" viewBox="0 0 2035 90" className="signature-edge-svg signature-edge-top" preserveAspectRatio="none">
-          <g className="signature-edge-drift-top">
-            <g className="signature-edge-bob-top">
-              <path d="M0 45 C190 37 380 37 570 45 C640 53 710 53 760 45 C950 37 1140 37 1330 45 C1400 53 1470 53 1520 45 C1710 37 1900 37 2035 45 L2035 0 H0 Z" fill="#fef6e6" />
-            </g>
-          </g>
+          <path d="M0 0 H2035 V45 C1845 37 1655 37 1465 45 C1395 53 1325 53 1275 45 C1085 37 895 37 705 45 C635 53 565 53 475 45 C285 37 95 37 0 45 Z" fill="#fef6e6" />
         </svg>
       </div>
 
@@ -117,13 +113,9 @@ export default function SignatureSection({ onAddToBag }) {
       </div>
 
       {/* Bottom Organic Wave */}
-      <div className="relative z-10 h-12 sm:h-20 -mb-1 overflow-hidden leading-none">
+      <div className="relative z-10 leading-none -mb-1">
         <svg aria-hidden="true" viewBox="0 0 1955 90" className="signature-edge-svg signature-edge-bottom" preserveAspectRatio="none">
-          <g className="signature-edge-drift-bottom">
-            <g className="signature-edge-bob-bottom">
-              <path d="M0 45 C170 36 340 36 510 45 C567 54 623 54 680 45 C850 36 1020 36 1190 45 C1247 54 1303 54 1360 45 C1530 36 1700 36 1870 45 C1898 48 1926 48 1955 45 L1955 90 H0 Z" fill="#fef6e6" />
-            </g>
-          </g>
+          <path d="M0 45 C170 36 340 36 510 45 C567 54 623 54 680 45 C850 36 1020 36 1190 45 C1247 54 1303 54 1360 45 C1530 36 1700 36 1870 45 C1898 48 1926 48 1955 45 L1955 90 H0 Z" fill="#fef6e6" />
         </svg>
       </div>
     </section>
