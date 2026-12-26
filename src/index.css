@@ -87,11 +87,16 @@
 }
 
 
-/* Signature Picks: seamless SVG wave motion (all movement uses transforms). */
+
+/* Signature Picks: transform-only, seamless SVG wave motion. */
 .signature-wave-field { contain: paint; }
 .signature-wave {
-  position: absolute; top: 0; height: 100%; display: block;
-  overflow: visible; will-change: transform;
+  position: absolute;
+  top: 0;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  will-change: transform;
 }
 .signature-wave-one { left: -720px; width: calc(100% + 1440px); }
 .signature-wave-two { left: 0; width: calc(100% + 1040px); }
@@ -101,8 +106,10 @@
 .signature-wave-drift-left { animation: signature-wave-left 5s linear infinite; }
 .signature-wave-drift-right-slow { animation: signature-wave-right-third 5s linear infinite; }
 .signature-wave-bob {
-  transform-box: fill-box; transform-origin: center;
-  animation: signature-wave-bob 5s ease-in-out infinite; will-change: transform;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: signature-wave-bob 5s ease-in-out infinite;
+  will-change: transform;
 }
 .signature-wave-bob-delayed { animation-delay: -1.2s; }
 .signature-wave-bob-third { animation-delay: -2.4s; }
@@ -111,22 +118,39 @@
 @keyframes signature-wave-right-third { from { transform: translateX(0); } to { transform: translateX(640px); } }
 @keyframes signature-wave-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 
-.signature-edge-svg { position: relative; display: block; max-width: none; height: 100%; will-change: transform; }
-.signature-edge-top {
-  left: -760px; width: calc(100% + 760px);
-  animation: signature-edge-top-drift 5s linear infinite, signature-edge-top-bob 5s ease-in-out infinite;
+/* Repeated cream edges are wider than the viewport to prevent exposed gaps. */
+.signature-edge-svg {
+  position: relative;
+  display: block;
+  max-width: none;
+  height: 100%;
+  will-change: transform;
 }
-.signature-edge-bottom {
-  left: 0; width: calc(100% + 680px);
-  animation: signature-edge-bottom-drift 5s linear infinite, signature-edge-bottom-bob 5s ease-in-out infinite;
+.signature-edge-top { left: -760px; width: calc(100% + 1520px); }
+.signature-edge-bottom { left: 0; width: calc(100% + 1360px); }
+.signature-edge-drift-top { animation: signature-edge-top-drift 5s linear infinite; }
+.signature-edge-drift-bottom { animation: signature-edge-bottom-drift 5s linear infinite; }
+.signature-edge-bob-top,
+.signature-edge-bob-bottom {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform;
 }
+.signature-edge-bob-top { animation: signature-edge-top-bob 5s ease-in-out infinite; }
+.signature-edge-bob-bottom { animation: signature-edge-bottom-bob 5s ease-in-out infinite; }
 @keyframes signature-edge-top-drift { from { transform: translateX(0); } to { transform: translateX(760px); } }
 @keyframes signature-edge-bottom-drift { from { transform: translateX(0); } to { transform: translateX(-680px); } }
-@keyframes signature-edge-top-bob { 0%, 100% { margin-top: 0; } 50% { margin-top: -6px; } }
-@keyframes signature-edge-bottom-bob { 0%, 100% { margin-top: 0; } 50% { margin-top: 6px; } }
+@keyframes signature-edge-top-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes signature-edge-bottom-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .signature-wave-drift, .signature-wave-bob, .signature-edge-svg {
-    animation: none !important; transform: none !important; margin-top: 0 !important;
+  .signature-wave-drift,
+  .signature-wave-bob,
+  .signature-edge-drift-top,
+  .signature-edge-drift-bottom,
+  .signature-edge-bob-top,
+  .signature-edge-bob-bottom {
+    animation: none !important;
+    transform: none !important;
   }
 }
