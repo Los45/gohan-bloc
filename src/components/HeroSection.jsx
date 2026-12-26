@@ -82,11 +82,13 @@ export default function HeroSection() {
           >
             {/* Cream blob frame for crisp integration with white-bg product photo */}
             <div className="relative w-72 h-72 sm:w-80 sm:h-80 lg:w-[360px] lg:h-[360px] rounded-[42%_58%_54%_46%/48%_44%_56%_52%] bg-cream-50 p-5 shadow-2xl border-4 border-brand-950 flex items-center justify-center animate-float-slow">
-              <img
-                src="/menu/items/smashzilla.jpg"
-                alt="Smashzilla Double Beef Burger Gohan Bloc"
-                className="w-full h-full object-contain rounded-2xl blend-photo"
-              />
+              <div className="absolute inset-0 overflow-hidden rounded-[42%_58%_54%_46%/48%_44%_56%_52%]">
+                <img
+                  src="/menu/items/smashzilla.jpg"
+                  alt="Smashzilla Double Beef Burger Gohan Bloc"
+                  className="absolute inset-5 h-[calc(100%-2.5rem)] w-[calc(100%-2.5rem)] object-contain blend-photo"
+                />
+              </div>
 
               {/* Top-Right Official Gohan Bloc Badge Sticker */}
               <div className="absolute -top-6 -right-4 w-20 sm:w-24 rounded-2xl overflow-hidden border-[3px] border-cream-50 shadow-pop rotate-6 bg-brand-700">
