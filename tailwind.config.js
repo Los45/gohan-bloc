@@ -4,41 +4,42 @@ export default {
   theme: {
     extend: {
       colors: {
-        dongker: {
-          950: '#070E1B',
-          900: '#0B1629',
-          800: '#10213E',
-          700: '#162D54',
-          600: '#1F3E70',
-          500: '#2D5491',
+        brand: {
+          950: '#051A4D',
+          900: '#07246B',
+          800: '#032E8A',
+          700: '#0038A8',
+          600: '#0D4AC2',
+          500: '#1D61E0',
+          100: '#E2ECFF',
         },
-        washi: {
-          50: '#FAF8F3',
-          100: '#F2ECE1',
-          200: '#E5DCCB',
-          300: '#CFC3AD',
+        cream: {
+          50: '#FFFCF5',
+          100: '#FFF6E6',
+          200: '#F7EBD5',
+          300: '#EEDAB8',
         },
-        hanko: {
-          DEFAULT: '#B83227',
-          dark: '#8E2219',
+        amberpop: {
+          DEFAULT: '#F28C28',
+          light: '#F9B05C',
+          dark: '#D47112',
         },
-        brass: {
-          DEFAULT: '#C9A96E',
-          light: '#DFC592',
+        ink: {
+          DEFAULT: '#0D1C3D',
+          soft: '#3A4A6B',
         },
-        stone: {
-          muted: '#8D98A8',
+        sealred: {
+          DEFAULT: '#D12B2B',
         },
       },
       fontFamily: {
-        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-        display: ['"Shippori Mincho"', '"Cormorant Garamond"', 'serif'],
+        display: ['"Fraunces"', 'Georgia', 'serif'],
         sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
       },
-      backgroundImage: {
-        'radial-navy':
-          'radial-gradient(ellipse at 50% 0%, #162D54 0%, #0B1629 55%, #070E1B 100%)',
+      boxShadow: {
+        pop: '0 6px 0 #051A4D',
+        'pop-sm': '0 4px 0 #051A4D',
+        'pop-cream': '0 6px 0 rgba(255, 246, 230, 0.2)',
       },
     },
   },

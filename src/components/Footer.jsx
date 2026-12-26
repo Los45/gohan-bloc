@@ -1,92 +1,78 @@
-import { Clock, Instagram, MapPin, Phone } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 
 export default function Footer() {
   return (
-    <footer
-      id="kunjungi"
-      className="relative border-t border-washi-100/12 bg-dongker-950/95 pt-20 pb-12"
-    >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-14 border-b border-washi-100/10">
-          {/* Brand Column */}
-          <div className="md:col-span-5 space-y-5">
-            <div className="flex items-center gap-3">
-              <div className="hanko-seal w-10 h-10 rounded-sm flex items-center justify-center font-display text-sm select-none">
-                飯塊
-              </div>
-              <div>
-                <p className="font-display text-xl tracking-[0.18em] text-washi-50 font-semibold">
-                  GOHAN BLOC
-                </p>
-                <p className="text-[10px] uppercase tracking-[0.28em] text-brass">
-                  Coffee &amp; Kitchen
-                </p>
-              </div>
-            </div>
-            <p className="text-sm text-stone-muted leading-relaxed max-w-sm">
-              Ruang singgah bernuansa biru dongker &amp; Japanese Wabi-Sabi Modern untuk
-              pecinta kopi creamy, smash burger, beef rice bowl, dan toast hangat.
-            </p>
-          </div>
+    <footer id="contact" className="relative bg-brand-700 text-cream-50 overflow-hidden">
+      {/* Top Organic Wave */}
+      <div className="leading-none -mt-1">
+        <svg viewBox="0 0 1440 70" className="w-full h-10 sm:h-16 block" preserveAspectRatio="none">
+          <path
+            d="M0,0 L1440,0 L1440,35 C1200,82 960,10 720,42 C480,74 240,12 0,38 Z"
+            fill="#FFF6E6"
+          />
+        </svg>
+      </div>
 
-          {/* Info Columns */}
-          <div className="md:col-span-4 space-y-4">
-            <h4 className="text-xs uppercase tracking-[0.26em] text-brass font-medium">
-              Jam &amp; Lokasi
-            </h4>
-            <ul className="space-y-3 text-sm text-washi-200/80">
-              <li className="flex items-start gap-3">
-                <Clock size={16} className="text-brass shrink-0 mt-0.5" />
-                <span>Setiap Hari · 10.00 – 23.00 WIB</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <MapPin size={16} className="text-brass shrink-0 mt-0.5" />
-                <span>Gohan Bloc Space — Indonesia</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <Phone size={16} className="text-brass shrink-0 mt-0.5" />
-                <span>Tersedia Dine-In, Takeaway &amp; Delivery</span>
-              </li>
-            </ul>
-          </div>
+      {/* Big Bold CTA Banner */}
+      <div className="relative max-w-7xl mx-auto px-5 sm:px-8 pt-10 pb-20 text-center">
+        <span className="inline-block font-display font-bold uppercase text-xs tracking-[0.2em] text-amberpop-light mb-3">
+          Don&apos;t Listen To Your Mind
+        </span>
+        <h2 className="font-display font-bold uppercase text-4xl sm:text-6xl lg:text-7xl leading-[0.95] text-cream-50 max-w-4xl mx-auto">
+          Your Mood Is Calling,
+          <span className="block text-stroke-cream mt-1">Pick Up!</span>
+        </h2>
+        <p className="text-sm sm:text-base text-cream-100/85 mt-4 max-w-md mx-auto">
+          Kopi segar, burger smash hangat, dan rice bowl mantap setiap hari 10.00 – 23.00 WIB.
+        </p>
 
-          {/* Quick Links */}
-          <div className="md:col-span-3 space-y-4">
-            <h4 className="text-xs uppercase tracking-[0.26em] text-brass font-medium">
-              Menu Utama
-            </h4>
-            <ul className="space-y-2.5 text-sm text-stone-muted">
-              <li>
-                <a href="#menu" className="hover:text-brass transition-colors">
-                  Coffee &amp; Milk Base
-                </a>
-              </li>
-              <li>
-                <a href="#menu" className="hover:text-brass transition-colors">
-                  Signature Beef &amp; Chicken Burgers
-                </a>
-              </li>
-              <li>
-                <a href="#menu" className="hover:text-brass transition-colors">
-                  Beef &amp; Chicken Rice Bowls
-                </a>
-              </li>
-              <li>
-                <a href="#combo-highlight" className="hover:text-brass transition-colors">
-                  Gohan Combo Sets
-                </a>
-              </li>
-            </ul>
-          </div>
+        <div className="mt-8">
+          <a
+            href="#menu"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-cream-50 text-brand-900 font-extrabold text-xs uppercase tracking-[0.14em] shadow-pop hover:bg-amberpop hover:text-cream-50 transition-all"
+          >
+            Place An Order <ArrowRight size={16} />
+          </a>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-muted">
-          <p>© {new Date().getFullYear()} Gohan Bloc. Dirancang dengan estetika Wabi-Sabi Modern.</p>
-          <div className="flex items-center gap-4">
-            <span className="inline-flex items-center gap-1.5 text-washi-200/70">
-              <Instagram size={14} className="text-brass" /> @gohanbloc
-            </span>
+        {/* Peeking Real Photos on Desktop Bottom Corners */}
+        <div className="hidden lg:block absolute -bottom-6 -left-6 w-52 h-44 rounded-3xl bg-cream-50 border-[3px] border-brand-950 p-2 shadow-pop rotate-6">
+          <img
+            src="/menu/items/smashzilla.jpg"
+            alt="Smashzilla"
+            className="w-full h-full object-contain blend-photo"
+          />
+        </div>
+        <div className="hidden lg:block absolute -bottom-6 -right-6 w-52 h-44 rounded-3xl bg-cream-50 border-[3px] border-brand-950 p-2 shadow-pop -rotate-6">
+          <img
+            src="/menu/items/big-fries.jpg"
+            alt="Big Fries"
+            className="w-full h-full object-contain blend-photo"
+          />
+        </div>
+      </div>
+
+      {/* Bottom Dark Navy Strip */}
+      <div className="relative z-10 bg-brand-950 border-t-2 border-brand-950 py-5 px-5 sm:px-8">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+          <a
+            href="#home"
+            className="inline-flex items-center bg-cream-100 px-3.5 py-1.5 rounded-full hover:scale-105 transition-transform"
+            aria-label="GOHANBLOC"
+          >
+            <img
+              src="/brand/gohan-wordmark.jpg"
+              alt="GOHANBLOC"
+              className="h-5 w-auto object-contain blend-photo"
+            />
+          </a>
+          <div className="flex items-center gap-6 font-bold uppercase tracking-[0.14em] text-cream-100/80">
+            <a href="#home" className="hover:text-amberpop transition-colors">Home</a>
+            <a href="#menu" className="hover:text-amberpop transition-colors">Menus</a>
+            <a href="#story" className="hover:text-amberpop transition-colors">Our Story</a>
+            <a href="#contact" className="hover:text-amberpop transition-colors">Contact</a>
           </div>
+          <span className="text-cream-100/60">© {new Date().getFullYear()} GOHANBLOC · @gohanbloc</span>
         </div>
       </div>
     </footer>

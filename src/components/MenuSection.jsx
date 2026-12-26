@@ -1,29 +1,16 @@
 import { useMemo, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Flame, Rotate3d, Sparkles, X } from 'lucide-react'
-import { ADDONS, CATEGORIES, MENU_ITEMS } from '../data/menuData'
-import ShowcaseCanvas from './three/ShowcaseCanvas'
+import { Flame, Image as ImageIcon, LayoutGrid, Plus, X } from 'lucide-react'
+import { ADDONS, CATEGORIES, MENU_ITEMS, MENU_SHEETS } from '../data/menuData'
 
-export default function MenuSection({ activeItem, onSelectItem }) {
-  const [selectedCategory, setSelectedCategory] = useState('coffee')
-  const [mobileModalItem, setMobileModalItem] = useState(null)
-
-  const currentCategory = CATEGORIES.find((c) => c.id === selectedCategory)
+export default function MenuSection({ selectedCategory, onSelectCategory, onAddToBag }) {
+  const [viewMode, setViewMode] = useState('cards') // 'cards' | 'sheets'
+  const [lightbox, setLightbox] = useState(null)
 
   const filteredItems = useMemo(
     () => MENU_ITEMS.filter((item) => item.category === selectedCategory),
     [selectedCategory]
   )
-
-  // Group items by subgroup inside the category
-  const groupedItems = useMemo(() => {
-    const groups = {}
-    filteredItems.forEach((item) => {
-      if (!groups[item.group]) groups[item.group] = []
-      groups[item.group].push(item)
-    })
-    return Object.entries(groups)
-  }, [filteredItems])
 
   const activeAddons = useMemo(() => {
     if (selectedCategory === 'coffee') return { title: 'Extra Coffee', items: ADDONS.coffee }
@@ -31,194 +18,157 @@ export default function MenuSection({ activeItem, onSelectItem }) {
     if (selectedCategory === 'chicken-burger') return { title: 'Add-on Chicken Burger', items: ADDONS.chickenBurger }
     if (selectedCategory === 'beef-bowl') return { title: 'Add-on Beef Bowl', items: ADDONS.beefBowl }
     if (selectedCategory === 'chicken-bowl') return { title: 'Add-on Chicken Bowl', items: ADDONS.chickenBowl }
-    if (selectedCategory === 'toast-snack') return { title: 'Dipping Sauce', items: ADDONS.sauces }
+    if (selectedCategory === 'toast-snack') return { title: 'Dipping Sauce (+2K)', items: ADDONS.sauces }
     return null
   }, [selectedCategory])
 
-  const handleCardClick = (item) => {
-    onSelectItem(item)
-    if (window.innerWidth < 1024) {
-      setMobileModalItem(item)
-    }
-  }
-
   return (
-    <section
-      id="menu"
-      className="relative py-24 lg:py-32 border-t border-washi-100/10"
-    >
+    <section id="menu" className="py-20 sm:py-24 bg-cream-100">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7 }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
-        >
+        {/* Header & Mode Toggle */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
-            <div className="inline-flex items-center gap-3 mb-3">
-              <span className="h-[1px] w-8 bg-brass/70" />
-              <span className="text-[11px] uppercase tracking-[0.28em] text-brass">
-                Katalog Menu 3D
-              </span>
-            </div>
-            <h2 className="font-display text-3xl sm:text-5xl text-washi-50">
-              Pilih Sajian,{' '}
-              <span className="font-serif italic text-brass-light font-normal">
-                Putar dalam 3D
-              </span>
+            <span className="inline-block font-display font-bold uppercase text-xs tracking-[0.2em] text-brand-700 bg-brand-100 border border-brand-700/20 px-4 py-1.5 rounded-full mb-3">
+              Full Menu
+            </span>
+            <h2 className="font-display font-bold text-4xl sm:text-5xl text-ink leading-tight">
+              Semua Menu <span className="text-brand-700">Gohan Bloc</span>
             </h2>
+            <p className="text-sm text-ink-soft mt-2">
+              Nama, foto, dan harga diambil langsung dari 8 poster menu resmi.
+            </p>
           </div>
-          <p className="text-sm text-stone-muted max-w-sm leading-relaxed">
-            Seluruh nama dan harga disesuaikan langsung dari buku menu resmi Gohan Bloc.
-            Klik item mana saja untuk mengubah tampilan model 3D interaktif.
-          </p>
-        </motion.div>
 
-        {/* Category Filter Tabs */}
-        <div className="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-4 mb-10 border-b border-washi-100/10">
-          {CATEGORIES.map((cat) => {
-            const active = cat.id === selectedCategory
-            return (
-              <button
-                key={cat.id}
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`relative shrink-0 px-4 py-2.5 rounded-sm text-xs uppercase tracking-[0.16em] transition-all duration-300 flex items-center gap-2 ${
-                  active
-                    ? 'text-dongker-950 font-semibold'
-                    : 'text-washi-200/75 hover:text-washi-50 border border-washi-100/10 bg-dongker-900/50'
-                }`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="menuTabActive"
-                    className="absolute inset-0 bg-brass rounded-sm"
-                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                  />
-                )}
-                <span className="relative z-10 font-display text-[11px] opacity-80">
-                  {cat.jp}
-                </span>
-                <span className="relative z-10">{cat.label}</span>
-              </button>
-            )
-          })}
+          {/* Toggle Cards vs Original Posters */}
+          <div className="inline-flex bg-cream-50 p-1 rounded-full border-2 border-brand-950 shadow-pop-sm self-start">
+            <button
+              type="button"
+              onClick={() => setViewMode('cards')}
+              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider transition-all ${
+                viewMode === 'cards'
+                  ? 'bg-brand-700 text-cream-50'
+                  : 'text-ink hover:text-brand-700'
+              }`}
+            >
+              <LayoutGrid size={14} /> Katalog
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('sheets')}
+              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider transition-all ${
+                viewMode === 'sheets'
+                  ? 'bg-brand-700 text-cream-50'
+                  : 'text-ink hover:text-brand-700'
+              }`}
+            >
+              <ImageIcon size={14} /> Poster Menu
+            </button>
+          </div>
         </div>
 
-        {/* Main Split Layout: Menu Grid + Sticky 3D Preview Stage */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Menu Items Column */}
-          <div className="lg:col-span-7 space-y-10">
+        {viewMode === 'cards' ? (
+          <>
+            {/* Category Tabs */}
+            <div className="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-4 mb-8">
+              {CATEGORIES.map((cat) => {
+                const isActive = selectedCategory === cat.id
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => onSelectCategory(cat.id)}
+                    className={`shrink-0 px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-[0.1em] border-2 border-brand-950 transition-all ${
+                      isActive
+                        ? 'bg-brand-700 text-cream-50 shadow-pop-sm'
+                        : 'bg-cream-50 text-ink hover:bg-brand-100'
+                    }`}
+                  >
+                    {cat.label}
+                  </button>
+                )
+              })}
+            </div>
+
+            {/* Cards Grid */}
             <AnimatePresence mode="wait">
               <motion.div
                 key={selectedCategory}
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.35 }}
-                className="space-y-10"
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.25 }}
+                className="space-y-8"
               >
-                <div className="flex items-baseline justify-between">
-                  <h3 className="font-display text-2xl text-washi-50 flex items-center gap-3">
-                    <span className="text-brass text-lg">{currentCategory?.jp}</span>
-                    {currentCategory?.label}
-                  </h3>
-                  <span className="text-xs text-stone-muted hidden sm:inline">
-                    {currentCategory?.subtitle}
-                  </span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                  {filteredItems.map((item) => (
+                    <article
+                      key={item.id}
+                      className="bg-cream-50 rounded-[22px] border-2 border-brand-950 shadow-pop-sm p-4 flex flex-col justify-between group hover:-translate-y-1 transition-all"
+                    >
+                      <div>
+                        {/* Real Photo */}
+                        <div className="relative h-40 w-full rounded-2xl bg-cream-100 flex items-center justify-center p-2 mb-3.5 overflow-hidden">
+                          <img
+                            src={item.image}
+                            alt={item.name}
+                            loading="lazy"
+                            className="max-h-full max-w-full object-contain blend-photo group-hover:scale-105 transition-transform duration-300"
+                          />
+                          {item.bestSeller && (
+                            <span className="absolute top-2 left-2 bg-sealred text-cream-50 font-display font-bold text-[9px] uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-brand-950">
+                              Best Seller
+                            </span>
+                          )}
+                          {item.spicy && (
+                            <span
+                              className="absolute top-2 right-2 bg-amberpop text-cream-50 p-1 rounded-full border border-brand-950"
+                              title="Spicy"
+                            >
+                              <Flame size={12} />
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="flex items-start justify-between gap-2">
+                          <h3 className="font-display font-bold text-lg text-brand-900 leading-tight">
+                            {item.name}
+                          </h3>
+                          <span className="shrink-0 font-display font-bold text-base text-brand-700 bg-brand-100 px-2.5 py-0.5 rounded-full border border-brand-700/20">
+                            {item.price}
+                          </span>
+                        </div>
+                        <p className="text-xs text-ink-soft leading-relaxed mt-1.5">
+                          {item.description}
+                        </p>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => onAddToBag(item)}
+                        className="mt-4 w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-full bg-brand-700 text-cream-50 text-[11px] font-extrabold uppercase tracking-wider hover:bg-amberpop transition-colors"
+                      >
+                        <Plus size={14} /> Add to Bag
+                      </button>
+                    </article>
+                  ))}
                 </div>
 
-                {groupedItems.map(([groupName, items]) => (
-                  <div key={groupName} className="space-y-4">
-                    {groupedItems.length > 1 && (
-                      <h4 className="text-[11px] uppercase tracking-[0.24em] text-brass/90 pb-2 border-b border-washi-100/10">
-                        {groupName}
-                      </h4>
-                    )}
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      {items.map((item) => {
-                        const isSelected = activeItem?.id === item.id
-                        return (
-                          <motion.button
-                            key={item.id}
-                            type="button"
-                            onClick={() => handleCardClick(item)}
-                            whileHover={{ y: -2 }}
-                            whileTap={{ scale: 0.99 }}
-                            className={`text-left wabi-card p-5 rounded-sm transition-all duration-300 relative overflow-hidden group ${
-                              isSelected
-                                ? 'border-brass ring-1 ring-brass/40 bg-dongker-700/75'
-                                : ''
-                            }`}
-                          >
-                            {/* Subtle corner accent on active */}
-                            {isSelected && (
-                              <span className="absolute top-0 right-0 w-10 h-10 bg-brass/15 rounded-bl-full" />
-                            )}
-
-                            <div className="flex items-start justify-between gap-3 mb-2">
-                              <div>
-                                <h5 className="font-display text-lg text-washi-50 tracking-wide group-hover:text-brass-light transition-colors flex items-center gap-1.5">
-                                  {item.name}
-                                  {item.spicy && (
-                                    <Flame
-                                      size={14}
-                                      className="text-hanko inline shrink-0"
-                                      aria-label="Pedas"
-                                    />
-                                  )}
-                                </h5>
-                                {item.bestSeller && (
-                                  <span className="inline-block mt-1 px-2 py-0.5 text-[9px] uppercase tracking-[0.18em] hanko-seal rounded-sm font-semibold">
-                                    Best Seller
-                                  </span>
-                                )}
-                              </div>
-
-                              <span className="shrink-0 font-mono text-sm font-semibold px-3 py-1 rounded-full bg-dongker-950/80 border border-brass/40 text-brass">
-                                {item.price}
-                              </span>
-                            </div>
-
-                            <p className="text-xs text-stone-muted leading-relaxed mt-2">
-                              {item.description}
-                            </p>
-
-                            <div className="mt-4 flex items-center justify-between text-[10px] uppercase tracking-[0.18em] text-washi-200/50 group-hover:text-brass transition-colors">
-                              <span className="inline-flex items-center gap-1">
-                                <Rotate3d size={12} />
-                                {isSelected ? 'Sedang ditampilkan 3D' : 'Lihat model 3D'}
-                              </span>
-                              <span className="font-mono opacity-60">→</span>
-                            </div>
-                          </motion.button>
-                        )
-                      })}
-                    </div>
-                  </div>
-                ))}
-
-                {/* Add-ons Box */}
+                {/* Add-ons Strip */}
                 {activeAddons && (
-                  <div className="wabi-card p-6 rounded-sm border-dashed border-brass/35">
-                    <h4 className="text-[11px] uppercase tracking-[0.24em] text-brass mb-4 flex items-center gap-2">
-                      <Sparkles size={13} /> {activeAddons.title}
+                  <div className="bg-brand-100/70 rounded-[22px] border-2 border-brand-950 p-5 sm:p-6">
+                    <h4 className="font-display font-bold text-lg text-brand-900 mb-3">
+                      {activeAddons.title}
                     </h4>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                       {activeAddons.items.map((addon) => (
                         <div
                           key={addon.name}
-                          className="flex items-center justify-between text-xs py-2 px-3 rounded-sm bg-dongker-950/60 border border-washi-100/10"
+                          className="bg-cream-50 rounded-xl border border-brand-950/25 px-3.5 py-2.5 flex items-center justify-between gap-2"
                         >
-                          <span className="text-washi-100 flex items-center gap-2">
+                          <span className="text-xs font-bold text-ink truncate">
                             {addon.name}
-                            {addon.bestSeller && (
-                              <span className="w-1.5 h-1.5 rounded-full bg-hanko" title="Best Seller" />
-                            )}
                           </span>
-                          <span className="font-mono text-brass font-medium">
+                          <span className="font-display font-bold text-xs text-brand-700 shrink-0">
                             {addon.price}
                           </span>
                         </div>
@@ -228,90 +178,67 @@ export default function MenuSection({ activeItem, onSelectItem }) {
                 )}
               </motion.div>
             </AnimatePresence>
-          </div>
-
-          {/* Sticky Desktop 3D Stage */}
-          <div className="hidden lg:block lg:col-span-5 sticky top-28">
-            <div className="wabi-card rounded-sm overflow-hidden p-5">
-              <div className="flex items-start justify-between gap-4 pb-4 border-b border-washi-100/10">
-                <div>
-                  <span className="text-[10px] uppercase tracking-[0.24em] text-brass">
-                    Pratinjau 3D Interaktif
-                  </span>
-                  <h3 className="font-display text-2xl text-washi-50 mt-1">
-                    {activeItem?.name}
-                  </h3>
+          </>
+        ) : (
+          /* All 8 Original Official Menu Posters */
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {MENU_SHEETS.map((sheet) => (
+              <button
+                key={sheet.id}
+                type="button"
+                onClick={() => setLightbox(sheet)}
+                className="text-left bg-cream-50 rounded-[22px] border-2 border-brand-950 shadow-pop-sm overflow-hidden group hover:-translate-y-1 transition-all"
+              >
+                <div className="aspect-[3/4] overflow-hidden bg-cream-100">
+                  <img
+                    src={sheet.src}
+                    alt={sheet.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
                 </div>
-                <span className="px-3.5 py-1.5 rounded-full bg-dongker-950/90 border border-brass/50 font-mono text-sm text-brass font-semibold">
-                  {activeItem?.price}
-                </span>
-              </div>
-
-              <div className="h-[390px] relative mt-2">
-                <ShowcaseCanvas item={activeItem} />
-              </div>
-
-              <div className="pt-4 border-t border-washi-100/10 space-y-2">
-                <p className="text-xs text-stone-muted leading-relaxed">
-                  {activeItem?.description}
-                </p>
-                <div className="flex items-center justify-between text-[11px] text-washi-200/55 pt-1">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Rotate3d size={13} className="text-brass" /> Drag untuk rotasi bebas
+                <div className="p-3.5 flex items-center justify-between">
+                  <span className="font-display font-bold text-sm text-brand-900">
+                    {sheet.title}
                   </span>
-                  {activeItem?.bestSeller && (
-                    <span className="text-hanko font-medium uppercase tracking-[0.18em] text-[10px]">
-                      ★ Best Seller
-                    </span>
-                  )}
+                  <span className="text-[11px] font-bold text-brand-700">Zoom ↗</span>
                 </div>
-              </div>
-            </div>
+              </button>
+            ))}
           </div>
-        </div>
+        )}
       </div>
 
-      {/* Mobile 3D Preview Modal */}
+      {/* Poster Lightbox Modal */}
       <AnimatePresence>
-        {mobileModalItem && (
+        {lightbox && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 lg:hidden bg-dongker-950/90 backdrop-blur-md flex items-center justify-center p-4"
-            onClick={() => setMobileModalItem(null)}
+            onClick={() => setLightbox(null)}
+            className="fixed inset-0 z-50 bg-brand-950/85 backdrop-blur-sm p-4 flex items-center justify-center"
           >
             <motion.div
-              initial={{ scale: 0.92, y: 20 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.92, y: 20 }}
+              initial={{ scale: 0.92 }}
+              animate={{ scale: 1 }}
+              exit={{ scale: 0.92 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md wabi-card rounded-sm p-5 relative"
+              className="relative max-w-2xl w-full bg-cream-50 rounded-2xl border-2 border-brand-950 p-3 max-h-[92vh] overflow-auto"
             >
               <button
-                onClick={() => setMobileModalItem(null)}
-                className="absolute top-4 right-4 p-1.5 text-washi-200/70 hover:text-brass"
-                aria-label="Tutup preview 3D"
+                type="button"
+                onClick={() => setLightbox(null)}
+                className="sticky top-0 float-right p-2 rounded-full bg-brand-700 text-cream-50 hover:bg-amberpop z-10"
+                aria-label="Tutup poster"
               >
-                <X size={20} />
+                <X size={18} />
               </button>
-              <span className="text-[10px] uppercase tracking-[0.24em] text-brass">
-                {mobileModalItem.group}
-              </span>
-              <h3 className="font-display text-2xl text-washi-50 pr-8">
-                {mobileModalItem.name}
-              </h3>
-              <div className="h-[300px] my-2">
-                <ShowcaseCanvas item={mobileModalItem} />
-              </div>
-              <div className="flex items-center justify-between pt-3 border-t border-washi-100/10">
-                <span className="text-xs text-stone-muted max-w-[70%]">
-                  {mobileModalItem.description}
-                </span>
-                <span className="font-mono text-sm font-semibold px-3 py-1 rounded-full bg-dongker-950 border border-brass/50 text-brass">
-                  {mobileModalItem.price}
-                </span>
-              </div>
+              <img
+                src={lightbox.src}
+                alt={lightbox.title}
+                className="w-full h-auto rounded-xl"
+              />
             </motion.div>
           </motion.div>
         )}

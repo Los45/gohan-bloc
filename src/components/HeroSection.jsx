@@ -1,200 +1,156 @@
 import { motion } from 'framer-motion'
-import { ArrowDownRight, Rotate3d, Sparkles } from 'lucide-react'
-import ShowcaseCanvas from './three/ShowcaseCanvas'
-import { FEATURED_SHOWCASE_IDS, MENU_ITEMS } from '../data/menuData'
+import { ArrowRight } from 'lucide-react'
 
-export default function HeroSection({ activeItem, onSelectItem }) {
-  const featured = FEATURED_SHOWCASE_IDS.map((id) =>
-    MENU_ITEMS.find((item) => item.id === id)
-  ).filter(Boolean)
+const MARQUEE_ITEMS = [
+  'Bold Flavor',
+  'Real Mood',
+  'Smashzilla',
+  'Gohan Aren',
+  'Kyoto Matcha',
+  'Kuro Beef',
+  'Big Fries',
+  'Good Mood Only',
+]
 
+export default function HeroSection() {
   return (
-    <section
-      id="beranda"
-      className="relative min-h-screen pt-28 pb-16 lg:pt-24 flex flex-col justify-center overflow-hidden seigaiha-pattern"
-    >
-      {/* Ambient Japanese Navy Glows */}
-      <div className="pointer-events-none absolute -top-24 left-1/4 w-[520px] h-[520px] rounded-full bg-dongker-600/25 blur-[130px]" />
-      <div className="pointer-events-none absolute bottom-10 right-0 w-[440px] h-[440px] rounded-full bg-brass/10 blur-[140px]" />
+    <section id="home" className="relative bg-brand-700 text-cream-50 overflow-hidden">
+      {/* Subtle radial glow */}
+      <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[520px] rounded-full bg-brand-500/40 blur-[110px]" />
 
-      {/* Vertical Japanese Calligraphy Accent */}
-      <motion.div
-        initial={{ opacity: 0, y: -18 }}
-        animate={{ opacity: 0.24, y: 0 }}
-        transition={{ duration: 1.2, ease: 'easeOut' }}
-        className="hidden xl:block absolute left-8 top-36 writing-vertical font-display text-sm tracking-[0.55em] text-washi-200 select-none"
-      >
-        静寂の一杯、心満たす塊。
-      </motion.div>
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-10 sm:pt-14 pb-12 sm:pb-16">
+        {/* Giant Stacked Title */}
+        <div className="text-center select-none relative">
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65 }}
+            className="font-display font-bold uppercase text-5xl sm:text-7xl lg:text-[6.2rem] xl:text-[7rem] leading-[0.9] tracking-tight text-cream-50"
+          >
+            BOLD FLAVOR
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.08 }}
+            className="font-display font-bold uppercase text-5xl sm:text-7xl lg:text-[6.2rem] xl:text-[7rem] leading-[0.92] tracking-tight text-stroke-cream"
+          >
+            REAL MOOD
+          </motion.p>
+        </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
-          {/* Left Editorial Column */}
-          <div className="lg:col-span-6 space-y-7">
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7 }}
-              className="inline-flex items-center gap-3"
-            >
-              <span className="h-[1px] w-10 bg-brass/70" />
-              <span className="text-[11px] uppercase tracking-[0.3em] text-brass font-medium">
-                Japanese Wabi-Sabi Modern
+        {/* Center Hero Composition */}
+        <div className="mt-6 lg:-mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          {/* Left Copy & Buttons */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, delay: 0.16 }}
+            className="lg:col-span-4 order-2 lg:order-1 space-y-5 text-center lg:text-left"
+          >
+            <div className="inline-flex items-center gap-2.5 bg-cream-50/15 border border-cream-50/30 rounded-full px-3.5 py-1.5 backdrop-blur-sm">
+              <span className="font-display font-extrabold text-[11px] uppercase tracking-[0.14em] text-amberpop-light">
+                #1 Smashed Burger in S-Town
               </span>
-            </motion.div>
-
-            <motion.h1
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.85, delay: 0.1 }}
-              className="font-display text-5xl sm:text-6xl xl:text-7xl leading-[1.06] tracking-tight text-washi-50"
-            >
-              Kopi, Rasa &amp;{' '}
-              <span className="italic font-serif text-brass-light font-normal">
-                Kesederhanaan
-              </span>
-              <span className="block text-3xl sm:text-4xl xl:text-[2.6rem] mt-3 font-normal text-washi-200/90 tracking-[0.04em]">
-                di Gohan Bloc.
-              </span>
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.85, delay: 0.22 }}
-              className="text-sm sm:text-base text-stone-muted leading-relaxed max-w-lg"
-            >
-              Harmoni antara biru dongker <em>aizome</em>, ketenangan ruang wabi-sabi,
-              dan sajian khas — mulai dari <strong className="text-washi-100 font-medium">Gohan Aren</strong>,{' '}
-              <strong className="text-washi-100 font-medium">Kyoto Matcha</strong>, hingga{' '}
-              <strong className="text-washi-100 font-medium">Smashzilla</strong> &amp;{' '}
-              <strong className="text-washi-100 font-medium">Beef Rice Bowl</strong>.
-              Putar model 3D di samping untuk melihat setiap kreasi secara interaktif.
-            </motion.p>
-
-            {/* CTA Buttons */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.34 }}
-              className="flex flex-wrap items-center gap-4 pt-1"
-            >
+            </div>
+            <p className="text-sm sm:text-base text-cream-100/90 leading-relaxed max-w-sm mx-auto lg:mx-0">
+              Burger smash, kopi creamy, rice bowl hangat, dan snack renyah — diracik segar
+              setiap hari di <strong className="text-amberpop-light">GOHANBLOC</strong>.
+            </p>
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
               <a
                 href="#menu"
-                className="group inline-flex items-center gap-3 px-7 py-3.5 bg-brass text-dongker-950 font-semibold text-xs uppercase tracking-[0.2em] rounded-sm hover:bg-brass-light transition-all duration-300"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-cream-100 text-brand-900 font-extrabold text-xs uppercase tracking-[0.12em] shadow-pop hover:bg-amberpop hover:text-cream-50 transition-all"
               >
-                Lihat Semua Menu
-                <ArrowDownRight
-                  size={16}
-                  className="transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5"
-                />
+                Get Yours Now <ArrowRight size={15} />
               </a>
               <a
-                href="#filosofi"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 border border-washi-100/20 text-washi-100 text-xs uppercase tracking-[0.2em] rounded-sm hover:border-brass/60 hover:text-brass transition-colors"
+                href="#signature"
+                className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full border-2 border-cream-100/40 text-cream-50 font-bold text-xs uppercase tracking-[0.12em] hover:border-cream-100 hover:bg-cream-100/10 transition-all"
               >
-                Kisah Wabi-Sabi
+                Explore Menu →
               </a>
-            </motion.div>
-
-            {/* Subtle Stats Row */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.9, delay: 0.5 }}
-              className="pt-6 border-t border-washi-100/10 grid grid-cols-3 gap-6 max-w-md"
-            >
-              <div>
-                <p className="font-display text-2xl text-washi-50">45+</p>
-                <p className="text-[11px] uppercase tracking-[0.18em] text-stone-muted mt-1">
-                  Varian Menu
-                </p>
-              </div>
-              <div>
-                <p className="font-display text-2xl text-brass">8K</p>
-                <p className="text-[11px] uppercase tracking-[0.18em] text-stone-muted mt-1">
-                  Mulai Dari
-                </p>
-              </div>
-              <div>
-                <p className="font-display text-2xl text-washi-50">3D</p>
-                <p className="text-[11px] uppercase tracking-[0.18em] text-stone-muted mt-1">
-                  Interaktif
-                </p>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Right Interactive 3D Stage */}
-          <div className="lg:col-span-6 relative">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.95, delay: 0.15 }}
-              className="relative w-full h-[400px] sm:h-[490px] lg:h-[540px] rounded-sm border border-washi-100/12 bg-gradient-to-b from-dongker-800/45 via-dongker-900/55 to-dongker-950/70 backdrop-blur-sm overflow-hidden"
-            >
-              {/* Subtle corner brackets (Japanese architectural frame) */}
-              <span className="absolute top-3 left-3 w-5 h-5 border-t border-l border-brass/50 pointer-events-none" />
-              <span className="absolute top-3 right-3 w-5 h-5 border-t border-r border-brass/50 pointer-events-none" />
-              <span className="absolute bottom-3 left-3 w-5 h-5 border-b border-l border-brass/50 pointer-events-none" />
-              <span className="absolute bottom-3 right-3 w-5 h-5 border-b border-r border-brass/50 pointer-events-none" />
-
-              {/* Active item floating badge */}
-              <div className="absolute top-5 left-5 right-5 flex items-start justify-between z-10 pointer-events-none">
-                <div>
-                  <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.24em] text-brass/90">
-                    <Sparkles size={12} /> {activeItem?.group}
-                  </span>
-                  <h2 className="font-display text-2xl sm:text-3xl text-washi-50 mt-0.5 tracking-wide">
-                    {activeItem?.name}
-                  </h2>
-                </div>
-                <div className="flex flex-col items-end gap-2">
-                  <span className="px-3.5 py-1.5 rounded-full bg-dongker-950/85 border border-brass/50 font-mono text-sm text-brass font-medium">
-                    {activeItem?.price}
-                  </span>
-                  {activeItem?.bestSeller && (
-                    <span className="hanko-seal px-2 py-0.5 text-[9px] uppercase tracking-[0.18em] rounded-sm font-semibold">
-                      Best Seller
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              {/* Three.js Canvas */}
-              <ShowcaseCanvas item={activeItem} />
-
-              {/* Bottom hint */}
-              <div className="absolute bottom-4 inset-x-5 flex items-center justify-between text-[11px] text-washi-200/60 pointer-events-none">
-                <span className="inline-flex items-center gap-1.5">
-                  <Rotate3d size={14} className="text-brass" /> Geser untuk memutar 3D
-                </span>
-                <span className="font-mono tracking-wider hidden sm:inline">
-                  GOHAN BLOC STUDIO
-                </span>
-              </div>
-            </motion.div>
-
-            {/* Quick 3D Switcher Pills */}
-            <div className="mt-4 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-              {featured.map((item) => {
-                const isActive = activeItem?.id === item.id
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => onSelectItem(item)}
-                    className={`shrink-0 px-3.5 py-2 rounded-sm text-[11px] uppercase tracking-[0.16em] border transition-all duration-300 ${
-                      isActive
-                        ? 'bg-dongker-700 border-brass text-washi-50 shadow-lg shadow-dongker-950/50'
-                        : 'bg-dongker-900/60 border-washi-100/10 text-stone-muted hover:text-washi-100 hover:border-washi-100/30'
-                    }`}
-                  >
-                    {item.name}
-                  </button>
-                )
-              })}
             </div>
-          </div>
+          </motion.div>
+
+          {/* Center Hero Burger Photo */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.75, delay: 0.12 }}
+            className="lg:col-span-4 order-1 lg:order-2 relative flex justify-center"
+          >
+            {/* Cream blob frame for crisp integration with white-bg product photo */}
+            <div className="relative w-72 h-72 sm:w-80 sm:h-80 lg:w-[360px] lg:h-[360px] rounded-[42%_58%_54%_46%/48%_44%_56%_52%] bg-cream-50 p-5 shadow-2xl border-4 border-brand-950 flex items-center justify-center animate-float-slow">
+              <img
+                src="/menu/items/smashzilla.jpg"
+                alt="Smashzilla Double Beef Burger Gohan Bloc"
+                className="w-full h-full object-contain rounded-2xl blend-photo"
+              />
+
+              {/* Top-Right Official Gohan Bloc Badge Sticker */}
+              <div className="absolute -top-6 -right-4 w-20 sm:w-24 rounded-2xl overflow-hidden border-[3px] border-cream-50 shadow-pop rotate-6 bg-brand-700">
+                <img
+                  src="/brand/gohan-badge.jpg"
+                  alt="Gohan Bloc #1 Smashed Burger in S-Town"
+                  className="w-full h-auto block"
+                />
+              </div>
+
+              {/* Bottom-Left Circular Stamp */}
+              <div className="absolute -bottom-4 -left-3 w-20 h-20 rounded-full bg-cream-50 border-[3px] border-brand-950 shadow-pop-sm flex flex-col items-center justify-center text-brand-700 font-display font-bold -rotate-12">
+                <span className="text-[9px] uppercase tracking-wider text-amberpop-dark">
+                  Best
+                </span>
+                <span className="text-sm leading-none">45K</span>
+                <span className="text-[8px] uppercase tracking-wider">Seller</span>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Right Mini Highlight Card */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, delay: 0.24 }}
+            className="lg:col-span-4 order-3 flex justify-center lg:justify-end"
+          >
+            <a
+              href="#menu"
+              className="group flex items-center gap-3.5 bg-cream-50 text-ink rounded-full p-2.5 pr-6 border-2 border-brand-950 shadow-pop hover:-translate-y-1 transition-all max-w-xs"
+            >
+              <div className="w-14 h-14 rounded-full bg-cream-100 border border-brand-950/15 overflow-hidden shrink-0 flex items-center justify-center p-1">
+                <img
+                  src="/menu/items/gohan-aren.jpg"
+                  alt="Gohan Aren"
+                  className="w-full h-full object-contain blend-photo"
+                />
+              </div>
+              <div>
+                <p className="font-display font-bold text-sm text-brand-900 group-hover:text-brand-600 transition-colors">
+                  Gohan Aren · 18K
+                </p>
+                <p className="text-xs text-ink-soft leading-snug">
+                  The mood brightener!
+                </p>
+              </div>
+            </a>
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Bottom Marquee Ribbon */}
+      <div className="relative bg-brand-950 border-y-2 border-brand-950 py-3.5 overflow-hidden">
+        <div className="animate-marquee flex items-center gap-8">
+          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((word, idx) => (
+            <span
+              key={idx}
+              className="inline-flex items-center gap-8 font-display font-semibold text-base sm:text-lg tracking-wide text-cream-100 whitespace-nowrap"
+            >
+              {word}
+              <span className="w-2 h-2 rounded-full bg-amberpop inline-block" />
+            </span>
+          ))}
         </div>
       </div>
     </section>

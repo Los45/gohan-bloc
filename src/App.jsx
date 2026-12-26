@@ -1,30 +1,63 @@
 import { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import Navbar from './components/Navbar'
 import HeroSection from './components/HeroSection'
-import PhilosophySection from './components/PhilosophySection'
+import MoodSection from './components/MoodSection'
+import StorySection from './components/StorySection'
+import SignatureSection from './components/SignatureSection'
 import MenuSection from './components/MenuSection'
-import ComboHighlightSection from './components/ComboHighlightSection'
+import PromisesSection from './components/PromisesSection'
 import Footer from './components/Footer'
-import { MENU_ITEMS } from './data/menuData'
 
 export default function App() {
-  const [activeItem, setActiveItem] = useState(MENU_ITEMS[0])
+  const [selectedCategory, setSelectedCategory] = useState('beef-burger')
+  const [bagCount, setBagCount] = useState(0)
+  const [toast, setToast] = useState(null)
+
+  const handlePickCategory = (categoryId) => {
+    setSelectedCategory(categoryId)
+    document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth' })
+  }
+
+  const handleAddToBag = (item) => {
+    setBagCount((c) => c + 1)
+    setToast(`${item.name} (${item.price}) ditambahkan!`)
+    window.clearTimeout(window.__gohanToast)
+    window.__gohanToast = window.setTimeout(() => setToast(null), 2200)
+  }
 
   return (
-    <div className="relative min-h-screen bg-dongker-950 text-washi-100">
-      {/* Subtle Wabi-Sabi Washi paper texture overlay */}
-      <div className="washi-grain" aria-hidden="true" />
-
-      <Navbar />
+    <div className="min-h-screen bg-cream-100 text-ink">
+      <Navbar bagCount={bagCount} />
 
       <main>
-        <HeroSection activeItem={activeItem} onSelectItem={setActiveItem} />
-        <PhilosophySection />
-        <MenuSection activeItem={activeItem} onSelectItem={setActiveItem} />
-        <ComboHighlightSection onSelectItem={setActiveItem} />
+        <HeroSection />
+        <MoodSection onPickCategory={handlePickCategory} />
+        <StorySection />
+        <SignatureSection onAddToBag={handleAddToBag} />
+        <MenuSection
+          selectedCategory={selectedCategory}
+          onSelectCategory={setSelectedCategory}
+          onAddToBag={handleAddToBag}
+        />
+        <PromisesSection />
       </main>
 
       <Footer />
+
+      {/* Playful Toast Notification */}
+      <AnimatePresence>
+        {toast && (
+          <motion.div
+            initial={{ opacity: 0, y: 24, scale: 0.92 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 16, scale: 0.92 }}
+            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-brand-950 text-cream-50 font-display font-bold text-xs sm:text-sm px-5 py-3 rounded-full border-2 border-amberpop shadow-pop whitespace-nowrap"
+          >
+            {toast}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }
