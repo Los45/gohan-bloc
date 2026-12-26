@@ -1,10 +1,25 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { MOOD_CARDS } from '../data/menuData'
 
 export default function MoodSection({ onPickCategory }) {
   const [activeId, setActiveId] = useState(null)
+  const [isTouchDevice, setIsTouchDevice] = useState(false)
+
+  useEffect(() => {
+    // Coarse pointers / devices without hover (phones and most tablets)
+    // show every product automatically. Fine pointers use card hover.
+    const media = window.matchMedia('(hover: none), (pointer: coarse)')
+    const updateInputMode = () => {
+      setIsTouchDevice(media.matches)
+      if (media.matches) setActiveId(null)
+    }
+
+    updateInputMode()
+    media.addEventListener?.('change', updateInputMode)
+    return () => media.removeEventListener?.('change', updateInputMode)
+  }, [])
 
   return (
     <section className="py-20 sm:py-24 bg-cream-100">
@@ -23,33 +38,39 @@ export default function MoodSection({ onPickCategory }) {
             What&apos;s Your Mood Today?
           </h2>
           <p className="text-sm text-ink-soft mt-3">
-            Tekan poster untuk memunculkan produk. Tekan lagi untuk menyembunyikannya.
+            Arahkan kursor ke poster untuk melihat produk. Di HP dan tablet, produk tampil otomatis.
           </p>
         </motion.div>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
           {MOOD_CARDS.map((card, index) => {
-            const isActive = activeId === card.id
+            const isActive = isTouchDevice || activeId === card.id
 
             return (
               <motion.div
                 key={card.id}
+                onMouseEnter={() => {
+                  if (!isTouchDevice) setActiveId(card.id)
+                }}
+                onMouseLeave={() => {
+                  if (!isTouchDevice) setActiveId((current) => current === card.id ? null : current)
+                }}
+                onFocusCapture={() => {
+                  if (!isTouchDevice) setActiveId(card.id)
+                }}
+                onBlurCapture={(event) => {
+                  if (!isTouchDevice && !event.currentTarget.contains(event.relatedTarget)) {
+                    setActiveId((current) => current === card.id ? null : current)
+                  }
+                }}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.5, delay: index * 0.08 }}
-                whileHover={{ y: -5, rotate: index % 2 === 0 ? -0.5 : 0.5 }}
+                whileHover={!isTouchDevice ? { y: -5, rotate: index % 2 === 0 ? -0.5 : 0.5 } : undefined}
                 className={`relative isolate aspect-[3/4] min-w-0 overflow-hidden border-[3px] border-brand-950 shadow-pop rounded-sm text-left ${card.bgClass} group`}
               >
                 <span className="absolute inset-2 border border-current/15 pointer-events-none" />
-
-                <button
-                  type="button"
-                  onClick={() => setActiveId((current) => current === card.id ? null : card.id)}
-                  aria-pressed={isActive}
-                  aria-label={`${isActive ? 'Sembunyikan' : 'Tampilkan'} produk ${card.title}`}
-                  className="absolute inset-0 z-10 w-full h-full cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-amberpop"
-                />
 
                 <span className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between gap-2 pointer-events-none">
                   <span className="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.16em] opacity-75">
@@ -91,15 +112,11 @@ export default function MoodSection({ onPickCategory }) {
                   />
                 </motion.span>
 
-                {!isActive ? (
-                  <span className="absolute z-20 bottom-3 left-3 right-12 text-center text-[8px] sm:text-[10px] font-bold uppercase tracking-[0.12em] opacity-75 pointer-events-none">
-                    Tap to reveal
-                  </span>
-                ) : (
+                {isActive && (
                   <button
                     type="button"
                     onClick={() => onPickCategory(card.targetCategory)}
-                    className="absolute z-30 bottom-2.5 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-cream-50 text-brand-950 px-3 py-2 text-[8px] sm:text-[10px] font-extrabold uppercase tracking-wider shadow-lg hover:bg-amberpop hover:text-cream-50 transition-colors"
+                    className="absolute z-30 bottom-2.5 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-cream-50 text-brand-950 px-3 py-2 text-[8px] sm:text-[10px] font-extrabold uppercase tracking-wider shadow-lg hover:bg-amberpop hover:text-cream-50 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amberpop"
                   >
                     Explore Menu <ArrowRight size={12} />
                   </button>
