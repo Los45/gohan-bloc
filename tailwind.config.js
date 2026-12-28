@@ -5,13 +5,13 @@ export default {
     extend: {
       colors: {
         brand: {
-          950: '#051A4D',
-          900: '#07246B',
-          800: '#032E8A',
-          700: '#0038A8',
-          600: '#0D4AC2',
-          500: '#1D61E0',
-          100: '#E2ECFF',
+          950: '#091C3A',
+          900: '#0D2952',
+          800: '#0F3061',
+          700: '#123970',
+          600: '#184686',
+          500: '#2B5A9E',
+          100: '#E3EAF5',
         },
         cream: {
           50: '#FFFCF5',
@@ -25,8 +25,8 @@ export default {
           dark: '#D47112',
         },
         ink: {
-          DEFAULT: '#0D1C3D',
-          soft: '#3A4A6B',
+          DEFAULT: '#0E1C33',
+          soft: '#3B4963',
         },
         sealred: {
           DEFAULT: '#D12B2B',
@@ -37,8 +37,8 @@ export default {
         sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        pop: '0 6px 0 #051A4D',
-        'pop-sm': '0 4px 0 #051A4D',
+        pop: '0 6px 0 #091C3A',
+        'pop-sm': '0 4px 0 #091C3A',
         'pop-cream': '0 6px 0 rgba(255, 246, 230, 0.2)',
       },
     },

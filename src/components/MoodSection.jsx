@@ -107,7 +107,7 @@ export default function MoodSection({ onPickCategory }) {
                 onPointerEnter={(e) => e.pointerType === 'mouse' && handleHover(card.id, index)}
                 onPointerLeave={(e) => e.pointerType === 'mouse' && setHoverId(null)}
                 data-open={isOpen}
-                className={`relative isolate aspect-[3/4] min-w-0 overflow-hidden border-4 border-white shadow-[0_8px_24px_rgba(5,26,77,0.18)] rounded-sm [container-type:inline-size] ${card.bgClass}`}
+                className={`relative isolate aspect-[3/4] min-w-0 overflow-hidden border-4 border-white shadow-[0_8px_24px_rgba(9,28,58,0.18)] rounded-sm [container-type:inline-size] ${card.bgClass}`}
               >
                 {/* Spotlight behind the product, brighter while it is showing */}
                 <motion.span
@@ -117,8 +117,8 @@ export default function MoodSection({ onPickCategory }) {
                   transition={{ duration: reduceMotion ? 0 : 0.6 }}
                   className={`absolute inset-0 pointer-events-none ${
                     isDark
-                      ? 'bg-[radial-gradient(circle_at_50%_62%,rgba(29,97,224,0.85),transparent_58%)]'
-                      : 'bg-[radial-gradient(circle_at_50%_62%,rgba(29,97,224,0.22),transparent_58%)]'
+                      ? 'bg-[radial-gradient(circle_at_50%_62%,rgba(43,90,158,0.85),transparent_58%)]'
+                      : 'bg-[radial-gradient(circle_at_50%_62%,rgba(43,90,158,0.22),transparent_58%)]'
                   }`}
                 />
                 <span

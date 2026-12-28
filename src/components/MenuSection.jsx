@@ -101,7 +101,6 @@ export default function MenuSection({ selectedCategory, onSelectCategory, onAddT
               >
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
                   {filteredItems.map((item) => {
-                    const isBurger = item.category === 'beef-burger' || item.category === 'chicken-burger'
 
                     return (
                       <article
@@ -111,17 +110,13 @@ export default function MenuSection({ selectedCategory, onSelectCategory, onAddT
                         <div>
                           {/* Real Photo */}
                           <div
-                            className={`relative h-40 ${isBurger ? 'w-40 mx-auto rounded-full' : 'w-full rounded-2xl'} bg-cream-100 flex items-center justify-center p-2 mb-3.5 overflow-hidden`}
+                            className="relative h-40 w-full rounded-2xl bg-cream-100 flex items-center justify-center p-2 mb-3.5 overflow-hidden"
                           >
                             <img
                               src={item.image}
                               alt={item.name}
                               loading="lazy"
-                              className={`${
-                                isBurger
-                                  ? 'h-full w-full rounded-full object-cover'
-                                  : 'max-h-full max-w-full object-contain'
-                              } blend-photo group-hover:scale-105 transition-transform duration-300`}
+                              className="max-h-full max-w-full object-contain blend-photo group-hover:scale-105 transition-transform duration-300"
                             />
                             {item.bestSeller && (
                               <span className="absolute top-2 left-2 bg-sealred text-cream-50 font-display font-bold text-[9px] uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-brand-950">

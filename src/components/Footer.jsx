@@ -61,7 +61,7 @@ export default function Footer() {
             aria-label="GOHANBLOC"
           >
             <img
-              src="/brand/gohan-wordmark.png"
+              src="/brand/gohan-wordmark-navy.png"
               alt="GOHANBLOC"
               className="h-5 w-auto object-contain blend-photo"
             />

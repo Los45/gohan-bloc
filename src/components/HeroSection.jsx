@@ -91,7 +91,7 @@ export default function HeroSection() {
               </div>
 
               {/* Top-Right Official Gohan Bloc Badge Sticker */}
-              <div className="absolute -top-6 -right-4 w-24 sm:w-32 rotate-6 drop-shadow-[0_6px_10px_rgba(5,26,77,0.35)]">
+              <div className="absolute -top-6 -right-4 w-24 sm:w-32 rotate-6 drop-shadow-[0_6px_10px_rgba(9,28,58,0.35)]">
                 <img
                   src="/brand/gohan-badge.png"
                   alt="Gohan Bloc #1 Smashed Burger in K-Town"

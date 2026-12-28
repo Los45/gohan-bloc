@@ -18,7 +18,7 @@ export default function Navbar({ bagCount = 0 }) {
         {/* Real GOHANBLOC Wordmark Logo */}
         <a href="#home" className="flex items-center group" aria-label="GOHANBLOC Home">
           <img
-            src="/brand/gohan-wordmark.png"
+            src="/brand/gohan-wordmark-navy.png"
             alt="GOHANBLOC"
             className="h-7 sm:h-9 w-auto object-contain blend-photo group-hover:scale-105 transition-transform"
           />
