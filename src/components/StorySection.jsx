@@ -1,3 +1,4 @@
+import { asset } from '../asset'
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 
@@ -20,7 +21,7 @@ export default function StorySection() {
             <span>GOOD FOOD</span>
             <span className="inline-flex w-20 h-11 sm:w-28 sm:h-14 rounded-2xl bg-cream-50 border-2 border-brand-950 shadow-pop-sm overflow-hidden p-1 rotate-2">
               <img
-                src="/menu/items/kuro-beef.jpg"
+                src={asset('/menu/items/kuro-beef.jpg')}
                 alt="Kuro Beef Rice Bowl"
                 className="w-full h-full object-cover rounded-xl blend-photo"
               />
@@ -35,7 +36,7 @@ export default function StorySection() {
             <span>WE</span>
             <span className="inline-flex w-20 h-11 sm:w-28 sm:h-14 rounded-2xl bg-cream-50 border-2 border-brand-950 shadow-pop-sm overflow-hidden p-1 -rotate-2">
               <img
-                src="/menu/items/matcha-toast.jpg"
+                src={asset('/menu/items/matcha-toast.jpg')}
                 alt="Matcha French Toast"
                 className="w-full h-full object-cover rounded-xl blend-photo"
               />
@@ -47,7 +48,7 @@ export default function StorySection() {
             <span>SERIOUSLY!</span>
             <span className="inline-flex w-20 h-11 sm:w-28 sm:h-14 rounded-2xl bg-cream-50 border-2 border-brand-950 shadow-pop-sm overflow-hidden p-1 rotate-3">
               <img
-                src="/menu/items/gohan-fire-chicken.jpg"
+                src={asset('/menu/items/gohan-fire-chicken.jpg')}
                 alt="Gohan Fire Chicken Burger"
                 className="w-full h-full object-cover rounded-xl blend-photo"
               />

@@ -1,3 +1,4 @@
+import { asset } from '../asset'
 import { useMemo, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Flame, Image as ImageIcon, LayoutGrid, Plus, X } from 'lucide-react'
@@ -113,7 +114,7 @@ export default function MenuSection({ selectedCategory, onSelectCategory, onAddT
                             className="relative h-40 w-full rounded-2xl bg-cream-100 flex items-center justify-center p-2 mb-3.5 overflow-hidden"
                           >
                             <img
-                              src={item.image}
+                              src={asset(item.image)}
                               alt={item.name}
                               loading="lazy"
                               className="max-h-full max-w-full object-contain blend-photo group-hover:scale-105 transition-transform duration-300"
@@ -196,7 +197,7 @@ export default function MenuSection({ selectedCategory, onSelectCategory, onAddT
               >
                 <div className="aspect-[3/4] overflow-hidden bg-cream-100">
                   <img
-                    src={sheet.src}
+                    src={asset(sheet.src)}
                     alt={sheet.title}
                     loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -240,7 +241,7 @@ export default function MenuSection({ selectedCategory, onSelectCategory, onAddT
                 <X size={18} />
               </button>
               <img
-                src={lightbox.src}
+                src={asset(lightbox.src)}
                 alt={lightbox.title}
                 className="w-full h-auto rounded-xl"
               />

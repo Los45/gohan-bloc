@@ -1,3 +1,4 @@
+import { asset } from '../asset'
 import { useEffect, useRef, useState } from 'react'
 import { motion, useInView, useReducedMotion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
@@ -186,7 +187,7 @@ export default function MoodSection({ onPickCategory }) {
                   className="absolute z-[5] left-[7%] bottom-[20%] sm:bottom-[17%] h-[35%] sm:h-[37%] w-[86%] pointer-events-none"
                 >
                   <motion.img
-                    src={card.cutout}
+                    src={asset(card.cutout)}
                     alt=""
                     draggable="false"
                     animate={isOpen && !reduceMotion ? { y: [0, -8, 0] } : { y: 0 }}

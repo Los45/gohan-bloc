@@ -1,3 +1,4 @@
+import { asset } from '../asset'
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 
@@ -84,7 +85,7 @@ export default function HeroSection() {
             <div className="relative w-72 h-72 sm:w-80 sm:h-80 lg:w-[360px] lg:h-[360px] rounded-[42%_58%_54%_46%/48%_44%_56%_52%] bg-cream-50 p-5 shadow-2xl border-4 border-brand-950 flex items-center justify-center animate-float-slow">
               <div className="absolute inset-0 overflow-hidden rounded-[42%_58%_54%_46%/48%_44%_56%_52%]">
                 <img
-                  src="/menu/items/smashzilla.jpg"
+                  src={asset('/menu/items/smashzilla.jpg')}
                   alt="Smashzilla Double Beef Burger Gohan Bloc"
                   className="absolute inset-5 h-[calc(100%-2.5rem)] w-[calc(100%-2.5rem)] object-contain blend-photo"
                 />
@@ -93,7 +94,7 @@ export default function HeroSection() {
               {/* Top-Right Official Gohan Bloc Badge Sticker */}
               <div className="absolute -top-6 -right-4 w-24 sm:w-32 rotate-6 drop-shadow-[0_6px_10px_rgba(9,28,58,0.35)]">
                 <img
-                  src="/brand/gohan-badge.png"
+                  src={asset('/brand/gohan-badge.png')}
                   alt="Gohan Bloc #1 Smashed Burger in K-Town"
                   className="w-full h-auto block"
                 />
@@ -123,7 +124,7 @@ export default function HeroSection() {
             >
               <div className="w-14 h-14 rounded-full bg-cream-100 border border-brand-950/15 overflow-hidden shrink-0 flex items-center justify-center p-1">
                 <img
-                  src="/menu/items/gohan-aren.jpg"
+                  src={asset('/menu/items/gohan-aren.jpg')}
                   alt="Gohan Aren"
                   className="w-full h-full object-contain blend-photo"
                 />

@@ -1,3 +1,4 @@
+import { asset } from '../asset'
 import { ArrowRight } from 'lucide-react'
 
 export default function Footer() {
@@ -38,14 +39,14 @@ export default function Footer() {
         {/* Peeking Real Photos on Desktop Bottom Corners */}
         <div className="hidden lg:block absolute -bottom-6 -left-6 w-52 h-44 rounded-3xl bg-cream-50 border-[3px] border-brand-950 p-2 shadow-pop rotate-6">
           <img
-            src="/menu/items/smashzilla.jpg"
+            src={asset('/menu/items/smashzilla.jpg')}
             alt="Smashzilla"
             className="w-full h-full object-contain blend-photo"
           />
         </div>
         <div className="hidden lg:block absolute -bottom-6 -right-6 w-52 h-44 rounded-3xl bg-cream-50 border-[3px] border-brand-950 p-2 shadow-pop -rotate-6">
           <img
-            src="/menu/items/big-fries.jpg"
+            src={asset('/menu/items/big-fries.jpg')}
             alt="Big Fries"
             className="w-full h-full object-contain blend-photo"
           />
@@ -61,7 +62,7 @@ export default function Footer() {
             aria-label="GOHANBLOC"
           >
             <img
-              src="/brand/gohan-wordmark-navy.png"
+              src={asset('/brand/gohan-wordmark-navy.png')}
               alt="GOHANBLOC"
               className="h-5 w-auto object-contain blend-photo"
             />
