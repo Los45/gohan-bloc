@@ -50,7 +50,7 @@ export default function HeroSection() {
           >
             <div className="inline-flex items-center gap-2.5 bg-cream-50/15 border border-cream-50/30 rounded-full px-3.5 py-1.5 backdrop-blur-sm">
               <span className="font-display font-extrabold text-[11px] uppercase tracking-[0.14em] text-amberpop-light">
-                #1 Smashed Burger in S-Town
+                #1 Smashed Burger in K-Town
               </span>
             </div>
             <p className="text-sm sm:text-base text-cream-100/90 leading-relaxed max-w-sm mx-auto lg:mx-0">
@@ -91,10 +91,10 @@ export default function HeroSection() {
               </div>
 
               {/* Top-Right Official Gohan Bloc Badge Sticker */}
-              <div className="absolute -top-6 -right-4 w-20 sm:w-24 rounded-2xl overflow-hidden border-[3px] border-cream-50 shadow-pop rotate-6 bg-brand-700">
+              <div className="absolute -top-6 -right-4 w-24 sm:w-32 rotate-6 drop-shadow-[0_6px_10px_rgba(5,26,77,0.35)]">
                 <img
-                  src="/brand/gohan-badge.jpg"
-                  alt="Gohan Bloc #1 Smashed Burger in S-Town"
+                  src="/brand/gohan-badge.png"
+                  alt="Gohan Bloc #1 Smashed Burger in K-Town"
                   className="w-full h-auto block"
                 />
               </div>
