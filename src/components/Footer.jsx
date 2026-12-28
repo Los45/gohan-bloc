@@ -1,5 +1,6 @@
 import { asset } from '../asset'
 import { ArrowRight } from 'lucide-react'
+import SocialLinks from './SocialLinks'
 
 export default function Footer() {
   return (
@@ -55,7 +56,7 @@ export default function Footer() {
 
       {/* Bottom Dark Navy Strip */}
       <div className="relative z-10 bg-brand-950 border-t-2 border-brand-950 py-5 px-5 sm:px-8">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
           <a
             href="#home"
             className="inline-flex items-center bg-cream-100 px-3.5 py-1.5 rounded-full hover:scale-105 transition-transform"
@@ -67,12 +68,7 @@ export default function Footer() {
               className="h-5 w-auto object-contain blend-photo"
             />
           </a>
-          <div className="flex items-center gap-6 font-bold uppercase tracking-[0.14em] text-cream-100/80">
-            <a href="#home" className="hover:text-amberpop transition-colors">Home</a>
-            <a href="#menu" className="hover:text-amberpop transition-colors">Menus</a>
-            <a href="#story" className="hover:text-amberpop transition-colors">Our Story</a>
-            <a href="#contact" className="hover:text-amberpop transition-colors">Contact</a>
-          </div>
+          <SocialLinks />
           <span className="text-cream-100/60">© {new Date().getFullYear()} GOHANBLOC · @gohanbloc</span>
         </div>
       </div>

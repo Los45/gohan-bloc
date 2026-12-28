@@ -39,7 +39,6 @@ export default {
       boxShadow: {
         pop: '0 6px 0 #091C3A',
         'pop-sm': '0 4px 0 #091C3A',
-        'pop-cream': '0 6px 0 rgba(255, 246, 230, 0.2)',
       },
     },
   },
