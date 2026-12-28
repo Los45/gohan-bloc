@@ -53,6 +53,8 @@ export default function SignatureSection({ onAddToBag }) {
                 {/* Product Photo */}
                 <div className="h-44 sm:h-48 w-full flex items-center justify-center mb-4">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={asset(item.image)}
                     alt={item.name}
                     className="max-h-full max-w-full object-contain rounded-2xl blend-photo transition-transform duration-300 hover:scale-105"

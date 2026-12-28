@@ -14,7 +14,7 @@ export default function Navbar({ bagCount = 0 }) {
   const [open, setOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-50 bg-cream-100/95 backdrop-blur-md border-b-2 border-brand-950/10">
+    <header className="sticky top-0 z-50 bg-cream-100 md:bg-cream-100/95 md:backdrop-blur-md border-b-2 border-brand-950/10">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
         {/* Real GOHANBLOC Wordmark Logo */}
         <a href="#home" className="flex items-center group" aria-label="GOHANBLOC Home">
@@ -62,7 +62,7 @@ export default function Navbar({ bagCount = 0 }) {
 
           <button
             onClick={() => setOpen((v) => !v)}
-            className="md:hidden p-2 text-brand-900"
+            className="md:hidden p-2.5 -mr-2.5 touch-manipulation text-brand-900"
             aria-label="Toggle Menu"
           >
             {open ? <X size={24} /> : <Menu size={24} />}
@@ -74,18 +74,20 @@ export default function Navbar({ bagCount = 0 }) {
       <AnimatePresence>
         {open && (
           <motion.nav
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-cream-100 border-b-2 border-brand-950/15 overflow-hidden"
+            // Do not animate height: measuring 'auto' restores the scroll position
+            // and cancels the jump to the tapped section
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, transition: { duration: 0.15 } }}
+            className="md:hidden absolute inset-x-0 top-full bg-cream-100 border-b-2 border-brand-950/15 shadow-lg"
           >
-            <div className="px-6 py-5 flex flex-col gap-4">
+            <div className="px-6 py-2 flex flex-col">
               {LINKS.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="text-sm font-extrabold uppercase tracking-[0.14em] text-ink hover:text-brand-700"
+                  className="block py-3 touch-manipulation text-sm font-extrabold uppercase tracking-[0.14em] text-ink active:text-brand-700 hover:text-brand-700"
                 >
                   {link.label}
                 </a>

@@ -52,6 +52,8 @@ export default function PromisesSection() {
           >
             <div className="relative w-64 h-64 sm:w-80 sm:h-80 rounded-[36px] bg-cream-50 border-[3px] border-brand-950 shadow-pop p-4 flex items-center justify-center rotate-2">
               <img
+                loading="lazy"
+                decoding="async"
                 src={asset('/menu/items/gohan-fire-chicken.jpg')}
                 alt="Gohan Fire Chicken Burger"
                 className="w-full h-full object-contain rounded-2xl blend-photo"

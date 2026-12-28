@@ -99,7 +99,6 @@ export default function MoodSection({ onPickCategory }) {
 
             return (
               <motion.article
-                layout
                 key={card.id}
                 initial={reduceMotion ? false : { opacity: 0, y: 24 }}
                 whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
@@ -125,7 +124,7 @@ export default function MoodSection({ onPickCategory }) {
                 <span
                   aria-hidden="true"
                   style={{ backgroundImage: GRAIN }}
-                  className={`absolute inset-0 z-[2] pointer-events-none ${
+                  className={`hidden md:block absolute inset-0 z-[2] pointer-events-none ${
                     isDark ? 'opacity-[0.16] mix-blend-soft-light' : 'opacity-[0.12] mix-blend-multiply'
                   }`}
                 />

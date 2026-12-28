@@ -17,7 +17,10 @@ export default function HeroSection() {
   return (
     <section id="home" className="relative bg-brand-700 text-cream-50 overflow-hidden">
       {/* Subtle radial glow */}
-      <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[520px] rounded-full bg-brand-500/40 blur-[110px]" />
+      <div className="hidden md:block pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[520px] rounded-full bg-brand-500/40 blur-[110px]" />
+
+      {/* Same glow for phones as a gradient, without the expensive blur filter */}
+      <div className="md:hidden pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(ellipse_at_50%_35%,rgba(43,90,158,0.45),transparent_70%)]" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-10 sm:pt-14 pb-12 sm:pb-16">
         {/* Giant Stacked Title */}
