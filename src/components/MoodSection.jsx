@@ -30,7 +30,7 @@ export default function MoodSection({ onPickCategory }) {
   // Auto showcase: one card at a time, paused while the user is choosing.
   useEffect(() => {
     if (!inView) {
-      setAuto({ index: -1, open: false })
+      setAuto((c) => (c.index === -1 && !c.open ? c : { index: -1, open: false }))
       setPressedId(null)
       return
     }
