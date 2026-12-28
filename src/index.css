@@ -105,3 +105,30 @@
 @media (prefers-reduced-motion: reduce) {
   .mood-float { animation: none; }
 }
+
+/* Ikon sosial: gelombang idle, berhenti saat disentuh, ditekan, atau difokus keyboard */
+@keyframes social-wave {
+  0%, 40%, 100% { transform: translateY(0); }
+  20% { transform: translateY(-7px); }
+}
+
+.social-idle {
+  display: inline-flex;
+  animation: social-wave 2.4s ease-in-out infinite;
+}
+
+.social-idle:active,
+.social-idle:has(:focus-visible) {
+  animation-play-state: paused;
+}
+
+/* Hanya perangkat dengan mouse, supaya ikon tidak macet setelah disentuh di HP */
+@media (hover: hover) {
+  .social-idle:hover {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-idle { animation: none; }
+}

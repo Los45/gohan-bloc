@@ -73,8 +73,11 @@ export default function SocialLinks() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="flex flex-wrap items-center justify-center gap-3">
-        {SOCIALS.map((s) => (
-          <SocialLink key={s.label} {...s} />
+        {SOCIALS.map((s, i) => (
+          // Span luar untuk gerakan idle, <a> di dalamnya untuk animasi tekan
+          <span key={s.label} className="social-idle" style={{ animationDelay: `${i * 0.15}s` }}>
+            <SocialLink {...s} />
+          </span>
         ))}
       </div>
     </MotionConfig>
